@@ -1612,8 +1612,9 @@ class TestDecodeMoistureFullErrorBranches:
                 0xAA,
             ]
         )
+        payload = "10#" + too_long.hex()
         with pytest.raises(RainPointDecodeError, match="too long"):
-            decode_moisture_full("10#" + too_long.hex())
+            decode_moisture_full(payload)
 
 
 class TestDecodeRainTagGuards:
