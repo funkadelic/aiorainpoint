@@ -473,7 +473,7 @@
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
-<p>The client logs in on the first call and refreshes its token as needed. Cloud errors raise <code>RainPointApiError</code>. A login refused for rate limiting raises its subclass <code>RainPointThrottledError</code>, which carries <code>retry_after</code> in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises <code>RainPointDecodeError</code>, a <code>ValueError</code>; <code>decode_generic</code> returns an <code>error</code> key instead.</p>
+<p>The client logs in on the first call and logs in again five minutes before the token expires, or on the next call after the cloud rejects the session. Cloud errors raise <code>RainPointApiError</code>. A login refused for rate limiting raises its subclass <code>RainPointThrottledError</code>, which carries <code>retry_after</code> in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises <code>RainPointDecodeError</code>, a <code>ValueError</code>; <code>decode_generic</code> returns an <code>error</code> key instead.</p>
 <h2 id="use-a-second-account">Use a second account</h2>
 <p>The cloud keeps one session per account, so logging in here can sign out the RainPoint app on the same account. Create a second account, invite it to your home from the app, and give that one to the client.</p>
 <h2 id="license">License</h2>
