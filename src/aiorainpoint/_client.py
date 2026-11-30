@@ -792,8 +792,8 @@ class RainPointClient:
             if neither condition produces a value (including when the dict response
             omits the "state" key). Callers should treat None as "no optimistic
             update available" rather than an error. Also returns normally
-            (without raising) when the API returns code 4 (the valve is
-            already open or closed as asked); callers cannot distinguish this from a
+            (without raising) when the API returns code 4 (the addressed
+            device is already in the state asked for, or still changing to it); callers cannot distinguish this from a
             code-0 success based on the return value alone.
         """
         await self.ensure_logged_in()
@@ -895,8 +895,8 @@ class RainPointClient:
             if neither condition produces a value (including when the dict
             response omits the "state" key). Callers should treat None as "no
             optimistic update available" rather than an error. Also returns
-            normally (without raising) when the API returns code 4 (the valve
-            is already open or closed as asked); callers cannot distinguish this
+            normally (without raising) when the API returns code 4 (the addressed
+            device is already in the state asked for, or still changing to it); callers cannot distinguish this
             from a code-0 success based on the return value alone.
         """
         await self.ensure_logged_in()

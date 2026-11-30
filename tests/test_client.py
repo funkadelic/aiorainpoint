@@ -81,7 +81,7 @@ class TestErrorHierarchy:
 class TestControlWorkModeCode4:
     """controlWorkMode must treat response code 4 as success, not error.
 
-    Code 4 means the valve is already open or closed as asked. This was a
+    Code 4 means the addressed device is already in the state asked for, or still changing to it. This was a
     real bug -- the client used to raise RainPointApiError on code 4, causing
     spurious failures when toggling a valve that was already open/closed.
     """

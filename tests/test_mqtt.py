@@ -1257,7 +1257,7 @@ class TestAsyncDisconnect:
 
     @pytest.mark.asyncio
     async def test_disconnect_stops_loop_and_disconnects(self):
-        """async_disconnect() calls loop_stop() then disconnect() on the paho client."""
+        """async_disconnect() calls disconnect() then loop_stop() on the paho client."""
         loop = asyncio.get_running_loop()
         loop_host = _make_loop_host(loop)
         fake_paho = _make_fake_paho()
