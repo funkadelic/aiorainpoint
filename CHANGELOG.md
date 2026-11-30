@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/funkadelic/aiorainpoint/compare/v0.4.0...v0.4.1) (2026-11-30)
+
+
+### Other Changes
+
+* lint prose with vale in pre-commit ([#58](https://github.com/funkadelic/aiorainpoint/issues/58)) ([2c5d435](https://github.com/funkadelic/aiorainpoint/commit/2c5d435de727ed6117cf4677d48fe6902b5303c0))
+* split site into guides and per-module API reference ([#60](https://github.com/funkadelic/aiorainpoint/issues/60)) ([1dc91fb](https://github.com/funkadelic/aiorainpoint/commit/1dc91fbe2ebb392b4ed646cfa253de12f49508e4))
+
 ## [0.4.0](https://github.com/funkadelic/aiorainpoint/compare/v0.3.5...v0.4.0) (2026-11-30)
 
 
