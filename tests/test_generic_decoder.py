@@ -26,7 +26,7 @@ from tests.payload_samples import (
 # move this
 # hash forward on purpose; the guard exists to catch decode_generic and its
 # helpers reaching back into this file, not to freeze it.
-_DECODERS_PY_SHA256 = "6405fdaa648cf7732658b55c6975c184bada48bc2fa0a815557c179197c9d664"
+_DECODERS_PY_SHA256 = "7f6a2b9b2a033e85d7a7ca5f8e4c0f5c922522a0683a1a607f02b9dbe8a7b1f8"
 
 
 class TestDecodeGenericTLV:
@@ -157,7 +157,7 @@ class TestDecodeGenericFraming:
 
         Diagnostics included: a record whose value bytes are absent or partial
         cannot be reported as a reading of any kind, and a partial one would
-        read as the low bytes of the real value.
+        decode as the low bytes of the real value.
         """
         assert decode_generic("10#DC")["fields"] == []
         assert decode_generic("10#AABBCC")["fields"] == []

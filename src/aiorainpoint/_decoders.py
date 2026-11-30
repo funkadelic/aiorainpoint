@@ -270,7 +270,7 @@ def _extract_dp_battery(b: bytes) -> tuple[int | None, int | None]:
     the only thing left to look at when the percentage cannot be derived.
 
     The frame's STA_BAT record is located structurally, so no tail marker is
-    needed. What the previous version read as a [0xFE marker][battery:2] tail
+    needed. What the previous version decoded as a [0xFE marker][battery:2] tail
     is a dp_id of 0xFE followed by the two-byte extended-type header of the
     trailing STA_REPTIME record, whose four-byte value is the "timestamp:4"
     that same comment described.

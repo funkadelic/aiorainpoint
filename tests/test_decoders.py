@@ -582,7 +582,7 @@ class TestDecodeHtv145frf:
     def test_trailing_report_time_value_is_not_read_as_a_zone(self):
         """The report-time record consumes its own value bytes.
 
-        A 0xD8 inside that trailing value would read as a second work-state
+        A 0xD8 inside that trailing value would decode as a second work-state
         record under a scanner with no record boundaries; the structural walk
         never looks at it.
         """
@@ -1990,7 +1990,7 @@ class TestHtv213ZoneUsageAndEventTime:
     def test_idle_frame_reports_per_zone_usage_counts(self):
         """Both zones carry their last run's raw flow count in the 0x29/0x2A records.
 
-        Little-endian is load-bearing here: a5010000 reads as 421 little-endian
+        Byte order decides the value: a5010000 decodes as 421 little-endian
         and as 2,768,306,176 big-endian.
         """
         zones = decode_htv213frf_valve(SAMPLE_HTV245_FULL_IDLE_PAYLOAD)["zones"]
@@ -2200,7 +2200,7 @@ class TestDecodeHtv210b:
         assert zones[1]["event_time"] == "2026-07-29T19:08:17"
 
     def test_dp_0x18_itself_is_never_read_as_zone_zero(self):
-        """DP 0x18 is one below zone 1's own base and must never be read as a zone."""
+        """DP 0x18 is one below zone 1's own base and must never decode as a zone."""
         result = decode_htv210b("11#18D801")
         assert result["zones"] == {}
 
@@ -2828,7 +2828,7 @@ class TestHic801wCatalogKeying:
         modelCode variants and no uncoded ("*") bucket, so a lookup with no
         modelCode resolves to None rather than guessing between them. This is
         the property this rests on -- the resolution the decoder relies on is
-        the modelCode one, and nothing else could stand in for it even if a
+        the modelCode one, and nothing else could replace it even if a
         caller tried."""
         assert get_catalog_entry("HIC801W", None) is None
         assert get_catalog_entry("HIC801W", 279) is not None

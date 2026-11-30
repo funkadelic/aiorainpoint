@@ -235,7 +235,7 @@ def _parse_hub_frame(payload: bytes) -> _HubFrame | None:
     Fully fail-safe: any oversized, malformed, or structurally odd payload
     yields None rather than raising, matching _parse_push_envelope's contract.
 
-    Two exception scopes, not one -- this is load-bearing. _parse_push_envelope
+    Two exception scopes, not one, and merging them breaks hub frames. _parse_push_envelope
     can put json.loads first because every payload it handles is JSON; the hub
     frame is not. The captured disconnect frame
     "#P260731181730000010000002300011|0|1785521850011|112882164350#" is not

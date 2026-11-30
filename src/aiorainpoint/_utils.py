@@ -99,7 +99,7 @@ _SUMMARY_KEY_SAFE_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ
 # anything this integration controls, and the summary is a string built into a
 # log record, so both the number of keys named and the number of list items
 # walked to collect them are held to a limit. Exceeding either is reported in
-# the output rather than hidden, so a truncated summary never reads as a
+# the output rather than hidden, so a truncated summary is never mistaken for a
 # complete one.
 _SUMMARY_MAX_KEYS = 32
 _SUMMARY_MAX_ITEMS = 50

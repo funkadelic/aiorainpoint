@@ -45,7 +45,7 @@ def _login_json_body(token: str = "rotated-token", refresh: str = "rotated-refre
     """Return a well-formed successful login response body.
 
     One implementation so the classes that mock a login cannot drift apart on
-    the shape of the body they hand back. The token values are arguments
+    the keys of the body they hand back. The token values are arguments
     because the callers assert on them.
     """
     return {
@@ -81,7 +81,7 @@ class TestErrorHierarchy:
 class TestControlWorkModeCode4:
     """controlWorkMode must treat response code 4 as success, not error.
 
-    Code 4 means the device is already in the requested state. This was a
+    Code 4 means the valve is already open or closed as asked. This was a
     real bug -- the client used to raise RainPointApiError on code 4, causing
     spurious failures when toggling a valve that was already open/closed.
     """
@@ -681,7 +681,7 @@ class TestLogin:
         client = _make_client()
         client._token = None
 
-        # Code 0 alone is not enough: login expects the 'data' envelope too.
+        # Code 0 alone is not enough: login also requires the 'data' envelope.
         json_body = {"code": 0}
         client._session.post = MagicMock(return_value=_mock_response(json_body))
 
@@ -2098,7 +2098,7 @@ class TestMalformedSubscribeResponse:
 
     @pytest.mark.asyncio
     async def test_success_with_null_data_returns_an_empty_object(self):
-        """Null stays the one shape read as an empty result."""
+        """Null is the only value that decodes to an empty result."""
         client = _make_client()
         client.ensure_logged_in = AsyncMock()
         client._session.post = MagicMock(return_value=_mock_response({"code": 0, "data": None}))
@@ -3565,7 +3565,7 @@ class TestCloudResponsesAreSummarisedNotDumped:
 
 
 class TestNullDataListResponses:
-    """A null data field reads as an empty list, matching the declared return type."""
+    """A null data field decodes to an empty list, matching the declared return type."""
 
     @pytest.mark.asyncio
     @pytest.mark.parametrize(("method", "args"), [("list_homes", ()), ("get_devices_by_hid", (42,))])
