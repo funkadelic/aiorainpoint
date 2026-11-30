@@ -12,7 +12,7 @@ if spec is not None:
     reading = spec.decoder(raw_value)
 ```
 
-A decoder returns a dict of that device's fields, and raises `RainPointDecodeError` on a payload it cannot read. It never logs the failure itself, so the caller chooses how to report it.
+A decoder returns a dict of that device's fields, and raises `RainPointDecodeError` on a payload it cannot read at all, without logging it, so the caller chooses how to report it. A payload it can read in part still returns a dict: the HTV213FRF decoder, for one, logs a warning and leaves out a zone it cannot parse.
 
 ## Hand-written models
 

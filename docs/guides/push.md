@@ -24,11 +24,11 @@ await push.async_start()
 await push.async_disconnect()
 ```
 
-The hub you pass only supplies the credentials that open the session. The session belongs to the account, so one push client carries frames for every hub on it, and each frame is routed by the hub id it names.
+The hub you pass only supplies the credentials that open the session. The session belongs to the account, so one push client carries frames for every hub on it, and each frame is routed by the hub id it names. A frame whose hub id the client cannot read is dropped with a one-time warning, so that hub gets its updates from polling only.
 
 `async_start()` returns at once. A background task fetches credentials, connects, renews the credentials before they expire, and reconnects after a failed connect, waiting 30 seconds and doubling up to 8 minutes, each wait jittered by up to 30 percent. A connection the broker drops is not reconnected at once: it reopens at the next credential renewal or REST relogin. It never raises to the caller. `async_disconnect()` stops it.
 
-With `on_http_relogin` registered, the push client fetches new credentials as soon as the REST client logs in again, instead of running on the ones that login replaced.
+With `on_http_relogin` registered, the push client fetches new credentials as soon as the REST client logs in again (or, if it is waiting out a failed connect, once that wait ends), instead of running on the ones that login replaced.
 
 ## Receiving readings
 
@@ -44,7 +44,7 @@ The session carries every home on the account, so frames can name hubs you never
 
 ## Connection state
 
-`connected` reports whether the last connect succeeded. `last_message_at` and `last_message_at_for(mid)` give the monotonic time of the last frame overall and for one hub. `add_state_listener(callback)` runs the callback whenever any of these change.
+`connected` is `True` while the client holds a live connection and turns `False` on a disconnect. `last_message_at` and `last_message_at_for(mid)` give the monotonic time of the last frame overall and for one hub. `add_state_listener(callback)` runs the callback whenever any of these change.
 
 ## Transport
 

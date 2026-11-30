@@ -4,7 +4,7 @@
 
 `RainPointClient` takes the account's country calling code (without the plus sign), its email and password, and an `aiohttp.ClientSession` you own. Pass `app_code=1` for a HomGar app account; the default, `2`, is RainPoint.
 
-There is no separate login step. Every method except `get_product_catalog()`, which needs no account, calls `ensure_logged_in()` first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.
+There is no separate login step. Each API call (`list_homes`, `get_devices_by_hid`, the status and firmware reads, the parameter updates and the control methods) calls `ensure_logged_in()` first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.
 
 The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Use a second account invited to your home, as the [home page](../index.md#use-a-second-account) describes.
 
@@ -27,7 +27,7 @@ Both run synchronously, and a callback that raises is logged and does not stop t
 
 ## Repeated rejections
 
-Some accounts get a rejection on every poll rather than once. When three rejections land within an hour, the client logs a warning and stops acting on rejections for four minutes. A rejection after that pause starts another twice as long, up to one hour. Calls keep using the current token meanwhile, so endpoints the cloud still accepts, valve control included, keep working. The backoff clears once an hour passes with no rejection after it ends, so a single displacement later re-logs in at once.
+Some accounts get a rejection on every poll rather than once. When three rejections land within an hour, the client logs a warning, expires the token as usual so the next call logs in once, and then stops acting on rejections for four minutes. A rejection after that pause starts another twice as long, up to one hour. Calls keep using the token from that login meanwhile, so endpoints the cloud still accepts, valve control included, keep working. The backoff clears once an hour passes with no rejection after it ends, so a single displacement later re-logs in at once.
 
 ## Login throttling
 

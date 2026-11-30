@@ -11,7 +11,7 @@ Network failures are not wrapped: they come through as aiohttp's own exceptions,
 
 Catch `RainPointThrottledError` before `RainPointApiError` to tell "wait and retry" apart from "the credentials or the request are wrong".
 
-A session rejection (code 1001 or 1004) raises `RainPointApiError` for that call and logs in again on the next one, so a caller that retries on its next poll recovers without doing anything else. The exception is the [repeated-rejection backoff](auth.md#repeated-rejections), when the client keeps its token and the next call does not log in again.
+A session rejection (code 1001 or 1004) raises `RainPointApiError` for that call, and the next call logs in again, so a caller that retries on its next poll recovers without doing anything else. A rejection of a token another request has already replaced changes nothing, and during the [repeated-rejection backoff](auth.md#repeated-rejections) the client keeps its token; see [When the cloud rejects the session](auth.md#when-the-cloud-rejects-the-session).
 
 The control methods return `None` rather than raising when the cloud accepts a command but sends no state back. A code 4 answer, meaning the device was already in the state the command asked for, also returns normally.
 
