@@ -4,7 +4,7 @@
 | --- | --- |
 | `RainPointError` | Base class for every error the client raises itself. |
 | `RainPointApiError` | A call failed at the API level: a non-200 status, a non-zero response code (other than code 4 on a control call), or a login the cloud refused. |
-| `RainPointDecodeError` | A decoder could not read a payload. Also a `ValueError`, so existing `except ValueError` handlers catch it. See [Supported models](models.md#decoding-a-reading). |
+| `RainPointDecodeError` | A decoder could not read a payload. Also a `ValueError`, so existing `except ValueError` handlers catch it. `decode_generic` never raises it, and returns a dict with an `error` key instead. See [Supported models](models.md#decoding-a-reading). |
 | `RainPointThrottledError` | The login endpoint is throttling the client. Subclasses `RainPointApiError`, and carries `retry_after` in seconds. See [Authentication and sessions](auth.md#login-throttling). |
 
 Network failures are not wrapped: they come through as aiohttp's own exceptions, such as `aiohttp.ClientError`.

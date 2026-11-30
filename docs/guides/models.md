@@ -2,14 +2,17 @@
 
 ## Decoding a reading
 
-`get_device_status(mid)` and `get_multiple_device_status(hubs)` return a `subDeviceStatus` list for each hub. Each entry's `value` is a raw payload string. Look up the sub-device's model in `aiorainpoint.models.MODELS` and pass the string to that row's decoder:
+`get_device_status(mid)` and `get_multiple_device_status(hubs)` return a `subDeviceStatus` list for each hub. Each entry has an `id` such as `D1` and a `value` holding the raw payload string. The model is not in that entry: it is on the matching sub-device record from `get_devices_by_hid`, under the hub's `subDevices`, where `D1` is the record with `addr` 1. Look the model up in `aiorainpoint.models.MODELS` and pass the payload to that row's decoder:
 
 ```python
 from aiorainpoint import models
 
-spec = models.MODELS.get(sub_device["model"])
-if spec is not None:
-    reading = spec.decoder(raw_value)
+by_addr = {sub["addr"]: sub for sub in hub["subDevices"]}
+for entry in status["subDeviceStatus"]:
+    sub_device = by_addr.get(int(entry["id"].removeprefix("D")))
+    spec = models.MODELS.get(sub_device["model"]) if sub_device else None
+    if spec is not None:
+        reading = spec.decoder(entry["value"])
 ```
 
 A decoder returns a dict of that device's fields, and raises `RainPointDecodeError` on a payload it cannot read at all, without logging it, so the caller chooses how to report it. A payload it can read in part still returns a dict: the HTV213FRF decoder, for one, logs a warning and leaves out a zone it cannot parse.
