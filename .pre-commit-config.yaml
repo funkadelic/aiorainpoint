@@ -3,7 +3,7 @@ ci:
   autoupdate_commit_msg: "chore: pre-commit autoupdate"
   autoupdate_schedule: monthly
   # pre-commit.ci has no project install to test against; CI runs the suite.
-  skip: [pytest]
+  skip: [pytest, vale]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -37,3 +37,10 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: vale
+        name: vale
+        entry: scripts/precommit_vale.sh
+        language: python
+        additional_dependencies: [vale==3.24.0.0]
+        types_or: [markdown, python]
+        require_serial: true
