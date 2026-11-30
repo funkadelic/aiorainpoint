@@ -562,6 +562,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#aiorainpoint.RainPointDecodeError" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RainPointDecodeError
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#aiorainpoint.RainPointError" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2112,6 +2123,17 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aiorainpoint.RainPointDecodeError" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RainPointDecodeError
+      </span>
+    </span>
+  </a>
   
 </li>
         
@@ -4493,6 +4515,37 @@ addressed, never an arbitrary integer.</p>
 
 
 
+<h3 id="aiorainpoint.RainPointDecodeError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RainPointDecodeError</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="RainPointError (aiorainpoint._client.RainPointError)" href="./#aiorainpoint.RainPointError">RainPointError</a></code>, <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code></p>
+
+
+
+        <p>A decoder could not read a payload; a ValueError, so existing handlers keep catching it.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
 <h3 id="aiorainpoint.RainPointError" class="doc doc-heading">
             <span class="doc doc-object-name doc-class-name">RainPointError</span>
 
@@ -5115,23 +5168,15 @@ is 00 in all 22 captures across both units with an unknown meaning. A
 non-zero b3 is rejected outright: it means the per-byte reading is not
 the one the evidence covers, most likely a &gt;8-station sibling or a
 firmware using the high half, and this is the one decision that can make
-a real device go dark, which is why the rejection is a WARNING rather
-than a silent failure.</p>
+a real device go dark, which is why the rejection raises rather than
+failing silently.</p>
 <p>STA_TS_DET (field 38) arrives 2 bytes wide against a declared 4 in every
 capture from both units, so it is never width-checked and never read: a
 width check there would reject every real frame, and its meaning is
 unpinned regardless.</p>
-<p>Both the happy and error envelopes carry the same {"type", "rssi_dbm",
-"raw_bytes", "current_station", "program_stations",
-"program_stations_completed", "run_duration_seconds", "run_ends_at",
-"decoder"} keys, built by _hic801w_error_envelope on the failure side:
-<code>type</code> stays "irrigation_controller" on both branches, which is what
-keeps RainPointSubDeviceEntity.available True on a failed decode, and
-every decoded field is None (never 0 or []) on the error branch, since a
-0 or an empty list would render as real state ("none", or an empty
-program) rather than as "did not parse". No key is ever added for
-STA_RAIN, STA_RH, STA_TS_DET or b3, not even as an attribute, so no
-downstream surface can pick up a reading whose meaning is unverified.</p>
+<p>No key is ever added for STA_RAIN, STA_RH, STA_TS_DET or b3, not even as
+an attribute, so no downstream surface can pick up a reading whose
+meaning is unverified.</p>
 
 
     </div>
@@ -5206,7 +5251,7 @@ online state, so there is no dedicated record to read.</p>
 
 
 </h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv210b_dp_state</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv210b_dp_state</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -5222,10 +5267,9 @@ than the whole hub. <code>parse_entries</code> is therefore called with
 <code>state_raw</code>, <code>event_time</code>): no <code>type</code>, <code>rssi_dbm</code>,
 <code>battery_flag</code>, <code>zones</code> wrapper, or port field, because the blob does
 not carry those and does not say which zone it describes -- the
-commanded port comes from the caller. Returns None on any malformed
-input (no comma, an odd-length or empty hex body, or a body with no
-work-state record) so a caller's existing falsy bail-out covers it,
-rather than raising or returning a partial dict.</p>
+commanded port comes from the caller. Raises RainPointDecodeError on
+malformed input (no comma, an odd-length or empty hex body, or a body
+with no work-state record).</p>
 
 
     </div>
