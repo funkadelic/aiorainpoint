@@ -1,0 +1,1938 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Async client for the RainPoint Smart+ cloud API">
+      
+      
+      
+        <link rel="canonical" href="https://funkadelic.github.io/aiorainpoint/0.4/reference/utilities/">
+      
+      
+      
+      
+        <link rel="prev" href="../models/">
+      
+      
+        <link rel="next" href="../../contributing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Catalog and utilities - aiorainpoint</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="aiorainpoint" class="md-header__button md-logo" aria-label="aiorainpoint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            aiorainpoint
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Catalog and utilities
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/funkadelic/aiorainpoint" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    funkadelic/aiorainpoint
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="aiorainpoint" class="md-nav__button md-logo" aria-label="aiorainpoint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    aiorainpoint
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/funkadelic/aiorainpoint" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    funkadelic/aiorainpoint
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Authentication and sessions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Push channel
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logging and privacy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Push client
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Decoders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalog and utilities
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalog and utilities
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.UNCODED_VARIANT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UNCODED_VARIANT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_entry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_fingerprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_fingerprint
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_port_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_port_number
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_variant_codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_variant_codes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.has_bluetooth_control_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        has_bluetooth_control_identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_hand_written_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_hand_written_model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.encode_dp_duration_param" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        encode_dp_duration_param
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.f10_to_c" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        f10_to_c
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_ascii_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_ascii_payload
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_entries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_hub_broadcast_flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_hub_broadcast_flag
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_sub_power_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_sub_power_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.splice_hub_broadcast_param" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        splice_hub_broadcast_param
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.splice_sub_power_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        splice_sub_power_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.split_prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        split_prefix
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.summarize_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        summarize_record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.valid_rssi_dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        valid_rssi_dbm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_is_low" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_is_low
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_to_percent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_to_percent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Releasing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.UNCODED_VARIANT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UNCODED_VARIANT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_entry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_fingerprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_fingerprint
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_port_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_port_number
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.get_catalog_variant_codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_catalog_variant_codes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.has_bluetooth_control_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        has_bluetooth_control_identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_hand_written_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_hand_written_model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.encode_dp_duration_param" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        encode_dp_duration_param
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.f10_to_c" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        f10_to_c
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_ascii_payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_ascii_payload
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_entries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_hub_broadcast_flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_hub_broadcast_flag
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.parse_sub_power_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parse_sub_power_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.splice_hub_broadcast_param" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        splice_hub_broadcast_param
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.splice_sub_power_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        splice_sub_power_mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.split_prefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        split_prefix
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.summarize_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        summarize_record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.valid_rssi_dbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        valid_rssi_dbm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_is_low" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_is_low
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_to_percent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_to_percent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="catalog-and-utilities">Catalog and utilities</h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>RainPoint API module.</p>
+<p>Re-exports the client, the push client, the per-model decoders, the catalog
+lookups and the helpers callers need, so they import all of them from one
+place. Model identifiers and the model table live in the <code>models</code> namespace.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="aiorainpoint.UNCODED_VARIANT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">UNCODED_VARIANT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">UNCODED_VARIANT</span> <span class="o">=</span> <span class="s1">'*'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.get_catalog_entry" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_catalog_entry</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_catalog_entry</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">model_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the catalog's trimmed dp list for a model variant, or None on a miss.</p>
+<p>See _resolve_variant for how a (model, model_code) pair resolves to one
+variant, and why an ambiguous pair deliberately returns None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.get_catalog_fingerprint" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_catalog_fingerprint</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_catalog_fingerprint</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the committed catalog snapshot's short content hash, or None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.get_catalog_port_number" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_catalog_port_number</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_catalog_port_number</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">model_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the declared port (zone) count for a model variant, or None on a miss.</p>
+<p>None means "the catalog does not say", which is distinct from 0 ("the
+RainPoint declares no ports"): several models are 0 ports under one modelCode
+and many under another, so a caller must not read a missing value as zero.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.get_catalog_variant_codes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_catalog_variant_codes</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">get_catalog_variant_codes</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the modelCodes the catalog lists for a model, sorted; empty when unknown.</p>
+<p>Lets a caller tell "this model is absent from the catalog" apart from
+"this model is present but the device did not say which variant it is",
+which are different problems with different fixes and would otherwise both
+surface as a plain lookup miss. The uncoded bucket is reported under its
+own sentinel rather than omitted, so a caller never sees an empty tuple
+for a model the catalog does carry.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.has_bluetooth_control_identity" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">has_bluetooth_control_identity</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">has_bluetooth_control_identity</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">model_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return True when model's catalog variant declares BLUETOOTH_CONTROL_IDENTITY.</p>
+<p>A resolved variant answers for itself, including a variant that declares
+no datapoints at all: the catalog saying nothing about control is a
+negative, not an absence of an answer.</p>
+<p>An unresolved (model, model_code) pair is the one that used to be
+collapsed into the RF negative, and it is the failure this reads for: a
+catalog refresh that gives an already-supported Bluetooth valve a new
+model code would drop it onto the RF endpoint, which rejects that model
+outright, so the zone would get valve control that errors on every
+command. The fallback asks the model's other variants instead, and routes
+to the datapoint endpoint only when every one of them declares the
+identity. No model in the committed catalog mixes the two endpoints
+across its variants, so unanimity is the model's answer rather than a
+guess at the variant's.</p>
+<p>A model absent from the catalog still returns False, which is what keeps
+a degraded snapshot (_product_catalog loads to an empty catalog rather
+than raising) from withdrawing the RF routing every install depends on.
+A hand-written model states its endpoint in <code>models.MODELS</code> instead; this
+answers for every other model, never an ad-hoc model string or list.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.is_hand_written_model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_hand_written_model</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">is_hand_written_model</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return True when model already has a hand-written, trusted decoder.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.encode_dp_duration_param" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">encode_dp_duration_param</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">encode_dp_duration_param</span><span class="p">(</span><span class="n">seconds</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Encode a duration in seconds as the <code>param</code> string <code>controlWorkModeDP</code> reads.</p>
+<p>The endpoint carries the run duration as an unsigned 4-byte little-endian
+hex string with no separator and no prefix, in place of a <code>duration</code>
+field: 60 becomes <code>"3C000000"</code>. Clamped rather than raised on an
+out-of-range input -- a negative value clamps to 0 and anything past the
+4-byte ceiling clamps to <code>"FFFFFFFF"</code> -- because a caller-side
+<code>OverflowError</code> here would surface to the user as a failed valve command
+with no diagnostic.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.f10_to_c" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">f10_to_c</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">f10_to_c</span><span class="p">(</span><span class="n">temp_raw_f10</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Convert temperature from F*10 to Celsius.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.is_ascii_payload" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_ascii_payload</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">is_ascii_payload</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>True when raw is the comma-and-semicolon ASCII framing, not a hex body.</p>
+<p>Three clauses, all required: <code>"#"</code> is absent (a <code>NN#</code> prefix always
+wins and routes to the hex path first -- every payload
+<code>split_prefix</code>'s tail-truncation branch was written for carries that
+prefix, so it is routed away before this test is ever reached); <code>";"</code>
+is present, separating the header from the body;
+and a <code>","</code> appears in the pre-semicolon header, matching the
+<code>[flags],[rssi],[flags];...</code> shape both hand-written ASCII decoders in
+<code>_decoders.py</code> already parse. Deliberately not requiring the full
+three-part header here: an ASCII-shaped payload with a short or malformed
+header must still route here and be declined by the ASCII branch, never
+fall through to the hex path to be misreported as a hex parse failure
+(the fail-closed rule this module's caller depends on). The stricter
+three-part check belongs to <code>_parse_ascii_rssi</code>, which reads the header
+once it has already been routed here. Mirrors the ordering the two
+routers in <code>_decoders.py</code> use: hex prefix checked first, ASCII shape
+checked as the fallback.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.parse_entries" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_entries</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse_entries</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">dp_id_prefixed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Walk the self-describing byte stream into structural entries.</p>
+<p>Header byte layout, derived from our captured payloads:
+  - bit 7 selects the form.
+  - Compact form (bit 7 clear): the whole field is this one byte; the field
+    index is <code>(byte &gt;&gt; 4) &amp; 7</code> and the byte is its own value.
+  - Wide form (bit 7 set): bits 0-1 give <code>extra_len</code> so the value spans
+    <code>extra_len + 1</code> bytes after the header; bits 2-6 give <code>index5</code>.
+    <code>index5 &lt;= 30</code> means field index <code>index5 + 8</code>; <code>index5 == 31</code> is
+    the extended escape where the real index lives in the next byte.</p>
+<p>Returns <code>{"dp_id", "field", "value_bytes"}</code> dicts (value_bytes excludes
+the header byte). A trailing record the frame ends inside is dropped rather
+than returned short, so a caller reading it gets no value instead of a
+wrong one.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.parse_hub_broadcast_flag" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_hub_broadcast_flag</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse_hub_broadcast_flag</span><span class="p">(</span><span class="n">param</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read the hub record's <code>param</code> index-1 broadcast flag, or None when it
+cannot be trusted.</p>
+<p><code>param</code> arrives from a cloud JSON document with no guaranteed type, so
+anything other than a <code>str</code> is rejected outright -- <code>bool</code> is included in
+that rejection deliberately, since it is an <code>int</code> subclass and would
+otherwise pass a naive <code>isinstance(param, str)</code>-adjacent check by
+accident on a caller that forgot the order.</p>
+<p>The gate is a minimum-index test (<code>len(fields) &gt; _HUB_BROADCAST_FIELD_INDEX</code>),
+never an exact-field-count test: a hub whose <code>param</code> carries three or five
+pipe-delimited fields still has a recoverable index 1, and an exact-count
+gate would put such a hub permanently unknown even though nothing here
+needs to understand its other fields. Do not tighten this to match the
+four fields the one observed hub happens to produce.</p>
+<p>Returns True for the token "1" at that index, False for "0", and None for
+anything else -- a missing/empty/short param, a non-str param, or an
+unrecognised token. Like <code>_parse_ascii_rssi</code>, this never raises and never
+logs at any level: it runs on every poll for an affected hub, so a log
+line here would be per-poll spam rather than a one-off diagnostic.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.parse_sub_power_mode" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_sub_power_mode</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">parse_sub_power_mode</span><span class="p">(</span><span class="n">param</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a sub-device record's <code>param</code> key-5 transmission-power mode, or None.</p>
+<p><code>param</code> arrives from a cloud JSON document with no guaranteed type, so
+anything other than a <code>str</code> is rejected outright -- <code>bool</code> is included in
+that rejection deliberately, for the same reason <code>parse_hub_broadcast_flag</code>
+excludes it.</p>
+<p>The blob is split on the comma delimiter into an ordered list of raw
+tokens. Every token must contain exactly one <code>=</code>; a token with none or with
+two returns None immediately. No key may repeat -- a duplicated key
+anywhere in the blob, key 5 or otherwise, returns None rather than letting
+a later occurrence silently win, which is the dict-coalescing key loss
+this gate exists to prevent. Key 5 must be present, and its value must be a
+member of <code>_SUB_POWER_MODE_WIRE_VALUES</code>; any other key and any other
+value are read as opaque and simply carried past unvalidated.</p>
+<p>The key count is deliberately not fixed to the four other keys (11, 12,
+50, 51) the one observed device happens to produce: a blob carrying a key
+nobody has yet identified, alongside a valid key 5, still parses. Do not
+tighten this to an exact key set.</p>
+<p>Returns the canonical one-character mode digit ("0", "1", or "2") on
+success, None on any failure. Like <code>parse_hub_broadcast_flag</code>, this never
+raises and never logs at any level: it runs on every poll for an affected
+sub-device, so a log line here would be per-poll spam rather than a
+one-off diagnostic.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.splice_hub_broadcast_param" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">splice_hub_broadcast_param</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">splice_hub_broadcast_param</span><span class="p">(</span><span class="n">param</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return <code>param</code> with only index 1 replaced by <code>enabled</code>, or
+None when the same gate that blocks the read blocks the write.</p>
+<p>Calls <code>parse_hub_broadcast_flag</code> itself as the gate -- not a
+re-implementation of it -- so the two functions cannot drift apart on
+what counts as readable: a <code>param</code> this module could not itself parse to
+a <code>bool</code> (wrong type, too few fields, or an index-1 token that is neither
+"0" nor "1") never reaches the split-and-replace below. On success the
+string is split on the delimiter, the element at
+<code>_HUB_BROADCAST_FIELD_INDEX</code> is replaced with the literal "1" or "0", and
+the result is rejoined on the same delimiter. Every other element is
+carried across untouched and unparsed: no <code>strip</code>, no case change, no
+re-encode, no normalisation, no defaulting of an empty field. The output
+field count always equals the input field count, and adjacent delimiters
+-- which denote empty fields -- survive as the same empty fields. The
+replacement token is always one of these two local literals; it is never
+derived from the input, so no cloud-supplied text can reach the field
+this function writes. Never raises, never logs at any level, for the same
+reason <code>parse_hub_broadcast_flag</code> does not.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.splice_sub_power_mode" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">splice_sub_power_mode</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">splice_sub_power_mode</span><span class="p">(</span><span class="n">param</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return <code>param</code> with only key 5's value token replaced, or None when the
+same gate that blocks the read blocks the write.</p>
+<p>Calls <code>parse_sub_power_mode</code> itself as the gate -- not a re-implementation
+of it -- so the two functions cannot drift apart on what counts as
+readable: a <code>param</code> this module could not itself parse (wrong type, a
+malformed token, a duplicate key, an absent key 5, or an unrecognised
+key-5 value) never reaches the splice below. <code>mode</code> must itself be one of
+the three canonical digits; anything else returns None.</p>
+<p>On success, the blob is split on the delimiter and rejoined; only the
+token whose parsed key is the key-5 key has its value replaced, and the
+replacement keeps the character width of the value it replaced (a
+two-character value in yields a two-character value out, matching the
+only write shape the cloud has been observed to accept). Every other
+token -- keys 11, 12, 50, 51 and anything not yet identified -- is carried
+across byte for byte, unparsed, unstripped, un-normalised, in its original
+position. This never rebuilds the string from parsed keys and never
+routes it through a dict, so a duplicate key cannot silently coalesce.
+Never raises, never logs at any level, for the same reason
+<code>parse_sub_power_mode</code> does not.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.split_prefix" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">split_prefix</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">split_prefix</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return (hex_body, dp_id_prefixed) from a <code>NN#...</code> payload.</p>
+<p><code>dp_id_prefixed</code> is true for the <code>11#</code> framing, where each entry starts
+with a one-byte dp_id. The <code>10#</code> framing has no per-entry dp_id.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.summarize_record" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">summarize_record</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">summarize_record</span><span class="p">(</span><span class="n">record</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Render a cloud record as its shape and key names, never its values.</p>
+<p>This is the shape every log line on a cloud-record path uses instead of
+dumping the record itself. Summarising rather than redacting field by
+field is deliberate: a redaction list has to be maintained against a
+payload nobody here controls, and it fails silently the first time the
+vendor adds a field. A key-and-count summary has the opposite failure
+mode, because a new field shows up as a name with no value attached.</p>
+<p>Nested values are counted, not walked. A list reports its length and the
+union of its items' keys, so a status response reads as "n=4" plus the
+field set rather than four device records in full.</p>
+<p>Output is bounded on both axes. The reported n is always the true length,
+but at most _SUMMARY_MAX_ITEMS items are walked to collect keys and at most
+_SUMMARY_MAX_KEYS names are rendered, because nothing here controls how
+large a cloud response can be.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.valid_rssi_dbm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">valid_rssi_dbm</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">valid_rssi_dbm</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return a signal reading only when it is one, else None.</p>
+<p>A dBm reading off these radios is negative. Zero or a positive number
+means the frame carried no signal record and something upstream supplied a
+placeholder or read the wrong byte, and publishing it puts a number in
+front of the user where unknown is the honest answer. Applied where the
+reading is written rather than where it is read, so the attributes and the
+diagnostics dump inherit the same guarantee the reading does.</p>
+<p>Note the shape this cannot catch: a negative number read out of the wrong
+byte is still negative. Only a structural read fixes that, which is why the
+dp_id-prefixed decoders locate their record rather than trusting an offset.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.battery_flag_is_low" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">battery_flag_is_low</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">battery_flag_is_low</span><span class="p">(</span><span class="n">flag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Map a raw STA_BAT flag to low/normal, or None when unproven.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.battery_flag_to_percent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">battery_flag_to_percent</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">battery_flag_to_percent</span><span class="p">(</span><span class="n">flag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Map a raw STA_BAT flag to a percentage, or None when unproven.</p>
+<p>No capture pairs a flag with a charge level, so no flag earns a measured
+percentage: a wrong number would be indistinguishable from a real one.
+Only the proven-healthy flag reads as full, which is the same value
+battery_flag_is_low answers not-low on: the two read one byte and may not
+disagree about it.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>
