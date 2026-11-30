@@ -4,6 +4,39 @@
         <loc>https://funkadelic.github.io/aiorainpoint/dev/</loc>
       </url>
       <url>
-        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/</loc>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/RELEASING/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/contributing/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/guides/auth/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/guides/errors/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/guides/logging/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/guides/models/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/guides/push/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/client/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/decoders/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/models/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/push/</loc>
+      </url>
+      <url>
+        <loc>https://funkadelic.github.io/aiorainpoint/dev/reference/utilities/</loc>
       </url>
 </urlset>
