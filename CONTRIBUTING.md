@@ -39,6 +39,7 @@ python -m pytest    # test suite with coverage
 ruff check .        # lint
 ruff format .       # format
 mypy                # type-check
+pre-commit run vale --all-files   # prose lint
 ```
 
 `pytest` fails below 100% branch coverage.
