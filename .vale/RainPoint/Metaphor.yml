@@ -1,7 +1,8 @@
 # Local copy of Slop.Metaphor, with the tokens that name real things in this
 # codebase removed. Upstream Slop.Metaphor is disabled in .vale.ini so this one
 # runs instead; every other Slop rule still comes from the synced package.
-# Re-copy from .vale/Slop/Metaphor.yml after a `vale sync` that changes it.
+# Re-copy from .vale/Slop/Metaphor.yml after a `vale sync` that changes it, then
+# remove those tokens again.
 extends: existence
 message: "Metaphor instead of mechanism: '%s'. Say what it does."
 link: https://github.com/Syntaf/vale-llm-slop#slopmetaphor
