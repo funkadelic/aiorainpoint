@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/funkadelic/aiorainpoint/compare/v0.3.5...v0.4.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* a decoder that cannot read a payload now raises RainPointDecodeError, a ValueError, instead of returning an error dict, None, or a dict of None readings, and no longer logs the failure.
+
+### Added
+
+* raise RainPointDecodeError from every decoder ([#57](https://github.com/funkadelic/aiorainpoint/issues/57)) ([4ab1686](https://github.com/funkadelic/aiorainpoint/commit/4ab1686b9cd5c39fb0dec113a9f0c42f68d13abc))
+
+
+### Other Changes
+
+* bump the actions group with 2 updates ([#54](https://github.com/funkadelic/aiorainpoint/issues/54)) ([440e64b](https://github.com/funkadelic/aiorainpoint/commit/440e64b9a63f8f15fe839484a342b02900af5b37))
+* bump zensical from 0.1.1 to 0.1.3 in the pip group ([#55](https://github.com/funkadelic/aiorainpoint/issues/55)) ([13423b9](https://github.com/funkadelic/aiorainpoint/commit/13423b9347e35abd7b9dfc007943ea7fd64c1520))
+
 ## [0.3.5](https://github.com/funkadelic/aiorainpoint/compare/v0.3.4...v0.3.5) (2026-11-27)
 
 
