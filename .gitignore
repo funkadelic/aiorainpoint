@@ -16,3 +16,6 @@ junit.xml
 mutants/
 .planning/
 site/
+# Vale: only the local style is committed; `vale sync` fetches the rest.
+.vale/*
+!.vale/RainPoint/

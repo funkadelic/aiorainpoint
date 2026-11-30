@@ -444,7 +444,7 @@ def _captured_push_payload(subdevices, ts=1784707302285, mid=_DEFAULT_TEST_HUB_M
 
 
 def _push_outer(method="thing.service.property.set", params=None):
-    """Encode an outer AliCloud IoT payload with the given method/params."""
+    """Encode an outer AliCloud IoT payload from method and params."""
     return json.dumps({"method": method, "params": params}).encode()
 
 
@@ -738,13 +738,13 @@ class TestPushEnvelopeParsing:
 
 class TestHubFrameParsing:
     """_parse_hub_frame as a pure function: fully fail-safe, and
-    fail-safe via two exception scopes rather than one (the load-bearing fix
+    fail-safe via two exception scopes rather than one (the fix
     a literal transcription of _parse_push_envelope's shape would have missed)."""
 
     def test_bare_capture_parses_with_no_json_wrapper(self):
         """The exact 2026-07-31 capture, bare, with no JSON wrapper at all,
         must parse -- this is the frame the two-exception-scope structure
-        exists to read, and pins the load-bearing requirement against
+        exists to read, and pins that requirement against
         regression. A single-outer-try transcription of _parse_push_envelope's
         shape would raise ValueError on json.loads and return None here."""
         frame = mqtt_module._parse_hub_frame(SAMPLE_HUB_DISCONNECT_FRAME.encode())
@@ -1257,7 +1257,7 @@ class TestAsyncDisconnect:
 
     @pytest.mark.asyncio
     async def test_disconnect_stops_loop_and_disconnects(self):
-        """async_disconnect() calls loop_stop() then disconnect() on the underlying paho client."""
+        """async_disconnect() calls disconnect() then loop_stop() on the paho client."""
         loop = asyncio.get_running_loop()
         loop_host = _make_loop_host(loop)
         fake_paho = _make_fake_paho()
@@ -2140,7 +2140,7 @@ class TestConnectCredentialFields:
     silently nulled or swapped."""
 
     def _client(self, loop_host, fake_paho, creds):
-        """Build a RainPointMqttClient wired to a fake rainpoint client returning the given credentials."""
+        """Build a RainPointMqttClient wired to a fake rainpoint client returning creds."""
         rainpoint_client = MagicMock()
         rainpoint_client.get_subscribe_status = AsyncMock(return_value=creds)
         factory = MagicMock(return_value=fake_paho)

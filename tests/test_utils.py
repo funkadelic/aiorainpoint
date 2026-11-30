@@ -490,7 +490,7 @@ class TestParseEntriesTruncation:
         assert _find_field_int(bytes.fromhex("17B3010203"), 20, dp_id_prefixed=True) is None
 
     def test_unsigned_by_default(self):
-        """A high-bit-set value reads as a large positive number unless signed=True is asked for.
+        """A high-bit-set value decodes to a large positive number unless signed=True is asked for.
 
         A caller that omits signed relies on the parameter's own default
         rather than on a per-record choice; the default must be unsigned, not
@@ -872,7 +872,7 @@ class TestSummarizeRecord:
         assert "300011" not in rendered
 
     def test_list_reports_length_and_the_union_of_item_keys(self):
-        """A status response reads as a count plus a field set, not as its records."""
+        """A status response is summarized as a count plus a field set, not as its records."""
         rendered = summarize_record([{"mid": 1, "status": []}, {"mid": 2, "iotId": "FakeIotId0000001"}])
         assert rendered == "list(n=2) keys=[iotId,mid,status]"
         assert "FakeIotId0000001" not in rendered

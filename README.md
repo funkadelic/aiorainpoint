@@ -36,7 +36,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-The client logs in on the first call and refreshes its token as needed. Cloud errors raise `RainPointApiError`. A login refused for rate limiting raises its subclass `RainPointThrottledError`, which carries `retry_after` in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises `RainPointDecodeError`, a `ValueError`; `decode_generic` returns an `error` key instead.
+The client logs in on the first call and logs in again five minutes before the token expires, or on the next call after the cloud rejects the session. Cloud errors raise `RainPointApiError`. A login refused for rate limiting raises its subclass `RainPointThrottledError`, which carries `retry_after` in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises `RainPointDecodeError`, a `ValueError`; `decode_generic` returns an `error` key instead.
 
 ## Use a second account
 

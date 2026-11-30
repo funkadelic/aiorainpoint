@@ -117,7 +117,7 @@ class TestExtractBatteryFlag:
         """dp_id_prefixed must reach the structural walk, not be silently dropped.
 
         0x80's own bits look like a wide-form header (index5=0, one value
-        byte) if it is read as a record instead of skipped as a dp_id, which
+        byte) if it is parsed as a record instead of skipped as a dp_id, which
         shifts every following byte's alignment and loses the STA_BAT record
         entirely.
         """

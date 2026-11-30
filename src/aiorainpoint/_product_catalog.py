@@ -18,7 +18,7 @@ more than one modelCode, and those variants can differ in port count. Keying
 on the model alone would let one variant's zone metadata be attached to the
 other's payload. HIC801W above is a real example - the same model name is 0
 ports under code 278 and 8 ports under 279. Entries whose modelCode RainPoint
-did not supply live under the "*" bucket and act as the model-level default.
+did not supply live under the "*" bucket and are the model-level default.
 
 portNumber is a per-model property in the RainPoint catalog, not a per-dp one, so
 it lives on the variant record rather than being repeated on every dp entry.
@@ -156,7 +156,7 @@ def _fingerprint_catalog(raw: bytes | None) -> str | None:
     Identifies which snapshot produced a reading, which the consumer's
     version cannot: the catalog is refreshed by its own script and can change
     in a PR that ships no code, and a hand-edited or partially-refreshed file
-    reads as the release it sits in.
+    reports the version of the release it sits in.
 
     Hashes the raw bytes rather than the parsed catalog, so a file that
     _parse_catalog degraded to {} still fingerprints as itself and a report
