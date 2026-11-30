@@ -52,7 +52,7 @@ Every action in `.github/workflows/` is pinned to a full commit SHA with the ver
 
 ## Docs
 
-The API reference is built with [Zensical](https://zensical.org/) and mkdocstrings from the docstrings, in Google style. To preview it:
+The docs site is built with [Zensical](https://zensical.org/). Its guides live in `docs/`, and mkdocstrings generates the API reference from the docstrings, in Google style. To preview it:
 
 ```bash
 uv venv ~/venvs/aiorainpoint-docs
@@ -102,7 +102,7 @@ Log anything else from a cloud record through `_utils.summarize_record`, which s
 
 Model constants and decoders live here, so a new model starts in this repo and finishes in ha-rainpoint.
 
-1. Add `XXX = "XXX"` to `models.py` and to its `__all__`, then give it a `MODELS` row naming its decoder and family. A valve or controller row also states its duration unit and control endpoint. A model that reuses an existing frame needs nothing more here.
+1. Add `XXX = "XXX"` to `models.py` and to its `__all__`, then give it a `MODELS` row naming its decoder and family. A valve or controller row also states its duration unit and control endpoint. Add it to the table in `docs/guides/models.md`. A model that reuses an existing frame needs nothing more here.
 2. Write `decode_xxx(raw: str) -> dict` in `_decoders.py`, with a docstring. Return at least `type`, `rssi_dbm` and `raw_bytes`, plus any device-specific fields. Use `_parse_rainpoint_payload` and `_parse_tlv_payload` from `_utils.py`. Decorate it with `@_decoder`, and on a payload it cannot read, raise `ValueError`: never log the failure or return an error dict.
 3. Add tests to `tests/test_decoders.py` that cover every branch of the decoder, with sample payloads in `tests/payload_samples.py`. Add the model and its frames to `CASES` in `tests/test_decoder_golden.py`, then run it with `UPDATE_GOLDEN=1`.
 4. Export it: add `decode_xxx` to `__init__.py` and to `EXPECTED_PUBLIC_NAMES`.
