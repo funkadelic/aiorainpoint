@@ -4,19 +4,19 @@
 
 `RainPointClient` takes the account's country calling code (without the plus sign), its email and password, and an `aiohttp.ClientSession` you own. Pass `app_code=1` for a HomGar app account; the default, `2`, is RainPoint.
 
-There is no separate login step. Every method calls `ensure_logged_in()` first, which logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers share one login request rather than each sending their own.
+There is no separate login step. Every method except `get_product_catalog()`, which needs no account, calls `ensure_logged_in()` first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.
 
 The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Use a second account invited to your home, as the [home page](../index.md#use-a-second-account) describes.
 
 ## Keeping the token across restarts
 
-`export_tokens()` returns the token state as a dict with the keys `token`, `refresh_token` and `token_expires_at` (epoch seconds). Store it, and hand it to `restore_tokens()` on a new client before its first call to skip the login.
+`export_tokens()` returns the token state as a dict with the keys `token`, `refresh_token` and `token_expires_at` (epoch seconds). Store it, and hand it to `restore_tokens()` on a new client before its first call to skip the login. A restored token within five minutes of its expiry is replaced by a login on that first call.
 
 A restored token that the cloud has already revoked is rejected on first use and replaced as described below.
 
 ## When the cloud rejects the session
 
-A call answered with code 1001 or 1004 raises `RainPointApiError`, and the client expires its token, so the next call logs in again. Only a rejection of the current token counts: a slow answer to a request sent with a token that has since been replaced changes nothing.
+A call answered with code 1001 or 1004 raises `RainPointApiError`, and the client expires its token, so the next call logs in again. During the [repeated-rejection backoff](#repeated-rejections) the token is kept instead. Only a rejection of the current token counts: a slow answer to a request sent with a token that has since been replaced changes nothing.
 
 Two listeners let you follow this:
 

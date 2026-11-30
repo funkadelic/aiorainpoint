@@ -3,7 +3,7 @@
 | Exception | Raised when |
 | --- | --- |
 | `RainPointError` | Base class for every error the client raises itself. |
-| `RainPointApiError` | A call failed at the API level: a non-200 status, a non-zero response code, or a login the cloud refused. |
+| `RainPointApiError` | A call failed at the API level: a non-200 status, a non-zero response code (other than code 4 on a control call), or a login the cloud refused. |
 | `RainPointDecodeError` | A decoder could not read a payload. Also a `ValueError`, so existing `except ValueError` handlers catch it. See [Supported models](models.md#decoding-a-reading). |
 | `RainPointThrottledError` | The login endpoint is throttling the client. Subclasses `RainPointApiError`, and carries `retry_after` in seconds. See [Authentication and sessions](auth.md#login-throttling). |
 
@@ -11,7 +11,7 @@ Network failures are not wrapped: they come through as aiohttp's own exceptions,
 
 Catch `RainPointThrottledError` before `RainPointApiError` to tell "wait and retry" apart from "the credentials or the request are wrong".
 
-A session rejection (code 1001 or 1004) raises `RainPointApiError` for that call and logs in again on the next one, so a caller that retries on its next poll recovers without doing anything else.
+A session rejection (code 1001 or 1004) raises `RainPointApiError` for that call and logs in again on the next one, so a caller that retries on its next poll recovers without doing anything else. The exception is the [repeated-rejection backoff](auth.md#repeated-rejections), when the client keeps its token and the next call does not log in again.
 
 The control methods return `None` rather than raising when the cloud accepts a command but sends no state back. A code 4 answer, meaning the device was already in the state the command asked for, also returns normally.
 
