@@ -6,7 +6,21 @@ repo_name: funkadelic/aiorainpoint
 
 nav:
   - Home: index.md
-  - API reference: reference.md
+  - Guides:
+      - Authentication and sessions: guides/auth.md
+      - Push channel: guides/push.md
+      - Supported models: guides/models.md
+      - Errors: guides/errors.md
+      - Logging and privacy: guides/logging.md
+  - API reference:
+      - Client: reference/client.md
+      - Push client: reference/push.md
+      - Decoders: reference/decoders.md
+      - Models: reference/models.md
+      - Catalog and utilities: reference/utilities.md
+  - Contributing:
+      - Development: contributing.md
+      - Releasing: RELEASING.md
 
 theme:
   name: material
