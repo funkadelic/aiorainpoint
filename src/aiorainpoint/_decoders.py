@@ -715,6 +715,8 @@ def decode_hic1208w(raw: str) -> dict:
             raise ValueError(f"HIC1208W: {name} high byte unexpected non-zero value")
 
     current_station = values["STA_WATER_ZONES1"]
+    if current_station > 8:
+        raise ValueError("HIC1208W: STA_WATER_ZONES1 station out of range")
     evtime_word = values["STA_EVTIME"]
     if current_station == 0 or evtime_word == _HIC801W_EVTIME_IDLE_SENTINEL:
         run_ends_at = None

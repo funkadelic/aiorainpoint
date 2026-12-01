@@ -3317,6 +3317,11 @@ class TestDecodeHic1208w:
         with pytest.raises(RainPointDecodeError, match=f"{name} high byte"):
             decode_hic1208w(mutated)
 
+    def test_station_above_eight_is_rejected(self):
+        mutated = SAMPLE_HIC1208W_FRAMES["zone 5"].replace("85E50500", "85E50900")
+        with pytest.raises(RainPointDecodeError, match="STA_WATER_ZONES1 station out of range"):
+            decode_hic1208w(mutated)
+
     def test_wrong_width_field_is_rejected(self):
         """Field 33 re-encoded one byte wide (header E4, extra_len 0)."""
         mutated = SAMPLE_HIC1208W_IDLE_PAYLOAD.replace("85E50000", "85E400")

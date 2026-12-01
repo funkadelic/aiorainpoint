@@ -126,7 +126,10 @@ class ModelSpec:
     control_endpoint: ControlEndpoint | None = None
 
     def __post_init__(self) -> None:
-        """Require both control fields on a controllable family and neither elsewhere."""
+        """Require both control fields on a controllable family and neither elsewhere.
+
+        A station controller may omit both, as a read-only row.
+        """
         controlled = self.family in _CONTROLLED_FAMILIES
         stated = (self.duration_unit is not None, self.control_endpoint is not None)
         # A station controller may be read-only until its control is verified on hardware.

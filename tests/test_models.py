@@ -14,7 +14,7 @@ from aiorainpoint.models import (
 
 
 class TestModelSpec:
-    """Control fields are required on controllable families and refused elsewhere."""
+    """Control fields are required on controllable families (a station controller may omit both) and refused elsewhere."""
 
     @pytest.mark.parametrize(
         ("family", "unit", "endpoint"),
