@@ -1,6 +1,7 @@
 """Tests for RainPoint device decoders."""
 
 import logging
+from datetime import datetime
 from typing import ClassVar
 
 import pytest
@@ -17,6 +18,7 @@ from aiorainpoint import (
     decode_hcs044frf,
     decode_hcs0528arf,
     decode_hic801w,
+    decode_hic1208w,
     decode_htv145frf,
     decode_htv210b,
     decode_htv210b_dp_state,
@@ -70,6 +72,8 @@ from tests.payload_samples import (
     SAMPLE_HIC801W_REPORTER_FRAMES,
     SAMPLE_HIC801W_SECOND_UNIT_FRAMES,
     SAMPLE_HIC801W_STATION3_PAYLOAD,
+    SAMPLE_HIC1208W_FRAMES,
+    SAMPLE_HIC1208W_IDLE_PAYLOAD,
     SAMPLE_HTP115_AFTER_RUN_PAYLOAD,
     SAMPLE_HTP115_IDLE_PAYLOAD,
     SAMPLE_HTP115_RUNNING_PAYLOAD,
@@ -3230,3 +3234,102 @@ class TestLegacyAsciiRainAndFlow:
     def test_flow_frame_reports_header_only(self):
         result = decode_flow_meter(SAMPLE_HCS008FRF_ASCII_PAYLOAD)
         assert (result["rssi_dbm"], result["battery_flag"], result["flowtotal"]) == (-71, None, None)
+
+
+_HIC1208W_TIMES = {
+    "zone 1": "2026-11-30T12:04:11",
+    "zone 2": "2026-11-30T12:09:20",
+    "zone 3": "2026-11-30T12:12:48",
+    "zone 5": "2026-11-30T12:16:16",
+    "zone 6": "2026-11-30T12:19:38",
+    "zone 7": "2026-11-30T12:22:59",
+    "zone 8": "2026-11-30T12:26:21",
+    "program zone 1": "2026-11-30T12:29:49",
+    "program zone 2": "2026-11-30T12:32:52",
+}
+
+
+class TestDecodeHic1208w:
+    """decode_hic1208w against the owner's committed captures."""
+
+    @pytest.mark.parametrize("zone", [1, 2, 3, 5, 6, 7, 8])
+    def test_single_zone_run(self, zone):
+        label = f"zone {zone}"
+        result = decode_hic1208w(SAMPLE_HIC1208W_FRAMES[label])
+        assert result["current_station"] == zone
+        assert result["program_stations"] == [zone]
+        assert result["program_stations_completed"] == []
+        assert result["run_duration_seconds"] == 600
+        assert result["run_ends_at"] == _HIC1208W_TIMES[label]
+        assert result["decoder"] == "hic1208w_hex"
+
+    def test_program_run_tracks_completed_stations(self):
+        first = decode_hic1208w(SAMPLE_HIC1208W_FRAMES["program zone 1"])
+        second = decode_hic1208w(SAMPLE_HIC1208W_FRAMES["program zone 2"])
+        assert (first["current_station"], first["program_stations"], first["program_stations_completed"]) == (1, [1, 2], [])
+        assert (second["current_station"], second["program_stations"], second["program_stations_completed"]) == (2, [1, 2], [1])
+
+    def test_idle_reads_none_not_the_2020_sentinel(self):
+        result = decode_hic1208w(SAMPLE_HIC1208W_IDLE_PAYLOAD)
+        assert result["current_station"] == 0
+        assert result["program_stations"] == []
+        assert result["run_duration_seconds"] == 0
+        assert result["run_ends_at"] is None
+        assert result["rssi_dbm"] is None
+        assert result["raw_bytes"] == _parse_rainpoint_payload(SAMPLE_HIC1208W_IDLE_PAYLOAD)
+
+    def test_sentinel_suppresses_run_ends_at_on_a_running_station(self):
+        mutated = SAMPLE_HIC1208W_FRAMES["zone 3"].replace("30C3FC1A", "00204200")
+        result = decode_hic1208w(mutated)
+        assert result["current_station"] == 3
+        assert result["run_ends_at"] is None
+
+    def test_evtime_is_the_run_end(self):
+        """Owner's activity log: program frames arrived 12:19:50 and 12:22:52 with 600 s runs."""
+        for label, arrived in (("program zone 1", "2026-11-30T12:19:50"), ("program zone 2", "2026-11-30T12:22:52")):
+            ends = datetime.fromisoformat(decode_hic1208w(SAMPLE_HIC1208W_FRAMES[label])["run_ends_at"])
+            assert abs((ends - datetime.fromisoformat(arrived)).total_seconds() - 600) <= 1
+
+    def test_idle_station_alone_suppresses_run_ends_at(self):
+        """An idle frame carrying a real stamp still reads no end time."""
+        mutated = SAMPLE_HIC1208W_IDLE_PAYLOAD.replace("79B700204200", "79B730C3FC1A")
+        result = decode_hic1208w(mutated)
+        assert result["current_station"] == 0
+        assert result["run_ends_at"] is None
+
+    def test_non_zero_field_36_is_rejected_without_echoing_it(self):
+        mutated = SAMPLE_HIC1208W_IDLE_PAYLOAD.replace("88F10000", "88F10100")
+        with pytest.raises(RainPointDecodeError) as excinfo:
+            decode_hic1208w(mutated)
+        assert str(excinfo.value) == "HIC1208W: STA_WATER_ZONES4 unexpected non-zero value"
+
+    @pytest.mark.parametrize(
+        ("old", "new", "name"),
+        [
+            ("85E50500", "85E50501", "STA_WATER_ZONES1"),
+            ("86E91000", "86E91001", "STA_WATER_ZONES2"),
+            ("87ED0000", "87ED0001", "STA_WATER_ZONES3"),
+        ],
+    )
+    def test_high_byte_in_a_station_field_is_rejected(self, old, new, name):
+        mutated = SAMPLE_HIC1208W_FRAMES["zone 5"].replace(old, new)
+        assert mutated != SAMPLE_HIC1208W_FRAMES["zone 5"]
+        with pytest.raises(RainPointDecodeError, match=f"{name} high byte"):
+            decode_hic1208w(mutated)
+
+    def test_wrong_width_field_is_rejected(self):
+        """Field 33 re-encoded one byte wide (header E4, extra_len 0)."""
+        mutated = SAMPLE_HIC1208W_IDLE_PAYLOAD.replace("85E50000", "85E400")
+        with pytest.raises(RainPointDecodeError, match="STA_WATER_ZONES1 missing or wrong width: 1 bytes"):
+            decode_hic1208w(mutated)
+
+    def test_truncated_frame_is_rejected_by_name(self):
+        truncated = SAMPLE_HIC1208W_IDLE_PAYLOAD.removesuffix("88F10000")
+        with pytest.raises(RainPointDecodeError, match="STA_WATER_ZONES4 missing or wrong width: missing"):
+            decode_hic1208w(truncated)
+
+    @pytest.mark.parametrize("raw", ["", "10#85E50000", "99#DEADBEEFCAFEBABE"])
+    def test_wrong_prefix_is_rejected_without_echoing_the_payload(self, raw):
+        with pytest.raises(RainPointDecodeError, match="11# prefix") as excinfo:
+            decode_hic1208w(raw)
+        assert "DEADBEEF" not in str(excinfo.value)

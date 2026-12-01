@@ -668,6 +668,72 @@ def decode_hic801w(raw: str) -> dict:
     }
 
 
+# The HIC1208W splits the HIC801W's STA_WATER_ZONES bytes into four 2-byte
+# records, dp-prefixed (field = dp - 100): running station, program mask,
+# completed mask, and a fourth that reads 0 in every capture.
+_HIC1208W_FIELD_CURRENT_STATION = 33
+_HIC1208W_FIELD_PROGRAM_MASK = 34
+_HIC1208W_FIELD_COMPLETED_MASK = 35
+_HIC1208W_FIELD_UNKNOWN_ZONES = 36
+
+
+@_decoder
+def decode_hic1208w(raw: str) -> dict:
+    """Decode an HIC1208W 8-station irrigation controller status frame (11# prefix).
+
+    Same readings and output shape as decode_hic801w. A non-zero field 36, or a
+    high byte in fields 33 to 35, is rejected for the reason decode_hic801w
+    rejects a non-zero b3. STA_EVTIME is the run end: the owner's HA activity
+    log shows both program frames arriving exactly 600 s before their stamp.
+    """
+    if not raw.startswith("11#"):
+        # The length, not the payload: callers log this message.
+        raise ValueError(f"Unexpected payload format: {len(raw)}-character payload without an 11# prefix")
+    b = _parse_rainpoint_payload(raw)
+    fields = {e["field"]: bytes(e["value_bytes"]) for e in parse_entries(list(b), dp_id_prefixed=True)}
+
+    widths = {
+        "STA_DURATION": (_HIC801W_FIELD_DURATION, 4),
+        "STA_EVTIME": (_HIC801W_FIELD_EVTIME, 4),
+        "STA_WATER_ZONES1": (_HIC1208W_FIELD_CURRENT_STATION, 2),
+        "STA_WATER_ZONES2": (_HIC1208W_FIELD_PROGRAM_MASK, 2),
+        "STA_WATER_ZONES3": (_HIC1208W_FIELD_COMPLETED_MASK, 2),
+        "STA_WATER_ZONES4": (_HIC1208W_FIELD_UNKNOWN_ZONES, 2),
+    }
+    values = {}
+    for name, (field, width) in widths.items():
+        value = fields.get(field)
+        if value is None or len(value) != width:
+            raise ValueError(f"HIC1208W: {name} missing or wrong width: {_hic801w_observed_width(value)}")
+        values[name] = int.from_bytes(value, "little")
+
+    if values["STA_WATER_ZONES4"]:
+        raise ValueError("HIC1208W: STA_WATER_ZONES4 unexpected non-zero value")
+    for name in ("STA_WATER_ZONES1", "STA_WATER_ZONES2", "STA_WATER_ZONES3"):
+        # An 8-station reading never needs the high byte; dropping it would misreport.
+        if values[name] > 0xFF:
+            raise ValueError(f"HIC1208W: {name} high byte unexpected non-zero value")
+
+    current_station = values["STA_WATER_ZONES1"]
+    evtime_word = values["STA_EVTIME"]
+    if current_station == 0 or evtime_word == _HIC801W_EVTIME_IDLE_SENTINEL:
+        run_ends_at = None
+    else:
+        run_ends_at = decode_packed_timestamp(evtime_word)
+
+    return {
+        "type": "irrigation_controller",
+        "rssi_dbm": None,
+        "raw_bytes": b,
+        "current_station": current_station,
+        "program_stations": _hic801w_stations_from_mask(values["STA_WATER_ZONES2"]),
+        "program_stations_completed": _hic801w_stations_from_mask(values["STA_WATER_ZONES3"]),
+        "run_duration_seconds": values["STA_DURATION"],
+        "run_ends_at": run_ends_at,
+        "decoder": "hic1208w_hex",
+    }
+
+
 def _attach_single_outlet_usage(zone: dict, usage_bytes: bytes | None) -> None:
     """Add the last run's water usage to a single-outlet zone.
 
