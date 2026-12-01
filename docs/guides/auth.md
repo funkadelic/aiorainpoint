@@ -6,7 +6,23 @@
 
 There is no separate login step. Each API call (`list_homes`, `get_devices_by_hid`, the status and firmware reads, the parameter updates and the control methods) calls `ensure_logged_in()` first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.
 
-The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Use a second account invited to your home, as the [home page](../index.md#use-a-second-account) describes.
+The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account.
+
+## Use a second account
+
+Rather than giving the client your primary RainPoint credentials, create a second account and invite it to your home. Your phone keeps the original account signed in and the client uses the member account, so both stay signed in at the same time.
+
+1. In the RainPoint app, sign out and create a new account with a different email address (any mailbox you control works).
+
+    Gmail and many other providers deliver `you+anything@example.com` to the same inbox as `you@example.com`. If your main login is `user@example.com`, you can sign up the second account as `user+rainpoint@example.com` and get both accounts' mail in one inbox. RainPoint treats them as separate accounts.
+
+2. Sign back in with your original account.
+3. Go to Me > Home management > your home > Members > Invite, and invite the new account's email.
+4. Accept the invitation from the new account, in a separate session or on another device.
+5. Sign back in to your original account on your phone and leave it there.
+6. Pass the new account's email and password to `RainPointClient`.
+
+From then on the client's logins never sign out your phone. Invited members share the same home, so the new account reaches every device and zone the original one does.
 
 ## Keeping the token across restarts
 
