@@ -1,0 +1,2434 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Async client for the RainPoint Smart+ cloud API">
+      
+      
+      
+        <link rel="canonical" href="https://funkadelic.github.io/aiorainpoint/1.0/reference/decoders/">
+      
+      
+      
+      
+        <link rel="prev" href="../push/">
+      
+      
+        <link rel="next" href="../models/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Decoders - aiorainpoint</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="aiorainpoint" class="md-header__button md-logo" aria-label="aiorainpoint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            aiorainpoint
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decoders
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/funkadelic/aiorainpoint" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    funkadelic/aiorainpoint
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="aiorainpoint" class="md-nav__button md-logo" aria-label="aiorainpoint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    aiorainpoint
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/funkadelic/aiorainpoint" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    funkadelic/aiorainpoint
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Authentication and sessions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Push channel
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Errors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logging and privacy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Push client
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Decoders
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Decoders
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.SINGLE_OUTLET_GALLONS_PER_COUNT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SINGLE_OUTLET_GALLONS_PER_COUNT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.USAGE_GALLONS_PER_COUNT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USAGE_GALLONS_PER_COUNT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_flowmeter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_flowmeter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_co2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_co2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_flow_meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_flow_meter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs005frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs005frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs014arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs014arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs015arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs015arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs024frf_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs024frf_v1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs044frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs044frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs0528arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs0528arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic801w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic801w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic1208w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic1208w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv145frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv145frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv210b" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv210b
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv210b_dp_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv210b_dp_state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv213frf_valve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv213frf_valve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hws019wrf_v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hws019wrf_v2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_moisture_full" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_moisture_full
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_moisture_simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_moisture_simple
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_packed_timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_packed_timestamp
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_pool
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_pool_plus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_pool_plus
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_rain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_rain
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_temphum" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_temphum
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_unknown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_valve_hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_valve_hub
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_generic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_generic
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_ascii_declined" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_ascii_declined
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_packed_report_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_packed_report_time
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalog and utilities
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Releasing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.SINGLE_OUTLET_GALLONS_PER_COUNT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SINGLE_OUTLET_GALLONS_PER_COUNT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.USAGE_GALLONS_PER_COUNT" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USAGE_GALLONS_PER_COUNT
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_flowmeter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_flowmeter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_co2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_co2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_flow_meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_flow_meter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs005frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs005frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs014arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs014arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs015arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs015arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs024frf_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs024frf_v1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs044frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs044frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hcs0528arf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hcs0528arf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic801w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic801w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic1208w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic1208w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv145frf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv145frf
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv210b" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv210b
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv210b_dp_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv210b_dp_state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_htv213frf_valve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_htv213frf_valve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hws019wrf_v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hws019wrf_v2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_moisture_full" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_moisture_full
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_moisture_simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_moisture_simple
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_packed_timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_packed_timestamp
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_pool
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_pool_plus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_pool_plus
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_rain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_rain
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_temphum" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_temphum
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_unknown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_unknown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_valve_hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_valve_hub
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_generic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_generic
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.is_ascii_declined" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        is_ascii_declined
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_packed_report_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_packed_report_time
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="decoders">Decoders</h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>RainPoint API module.</p>
+<p>Re-exports the client, the push client, the per-model decoders, the catalog
+lookups and the helpers callers need, so they import all of them from one
+place. Model identifiers and the model table live in the <code>models</code> namespace.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="aiorainpoint.SINGLE_OUTLET_GALLONS_PER_COUNT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SINGLE_OUTLET_GALLONS_PER_COUNT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">SINGLE_OUTLET_GALLONS_PER_COUNT</span> <span class="o">=</span> <span class="n">_FLOW_LITRES_PER_COUNT</span> <span class="o">/</span> <span class="n">_LITRES_PER_US_GALLON</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="aiorainpoint.USAGE_GALLONS_PER_COUNT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">USAGE_GALLONS_PER_COUNT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">USAGE_GALLONS_PER_COUNT</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">500</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="aiorainpoint.decode_flowmeter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">decode_flowmeter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">decode_flowmeter</span> <span class="o">=</span> <span class="n">decode_flow_meter</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_co2" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_co2</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_co2</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode the HCS0530THO CO2, temperature and humidity payload.</p>
+<p>STA_CO2 is declared U32, but only its low word is the reading: the high word
+held 1500 on every sample, as does the ASCII form's second word.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_flow_meter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_flow_meter</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_flow_meter</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS008FRF (flow meter).</p>
+<p>Every datapoint the meter sends is read structurally, by the catalog field
+index rather than a byte offset, and the twelve records in a captured frame
+account for exactly the twelve dpCodes the catalog declares for model code
+80 with nothing left over.</p>
+<p>Volumes arrive as tenths of a liter and durations as whole seconds. The
+"current" pair reads zero whenever no run is in progress, which is the
+state the RainPoint app renders as "--", so those two readings sit at zero
+between runs rather than going unknown.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs005frf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs005frf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs005frf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS005FRF (moisture-only sensor).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs014arf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs014arf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs014arf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS014ARF (Temperature/Humidity).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs015arf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs015arf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs015arf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS015ARF (pool temperature sensor).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs024frf_v1" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs024frf_v1</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs024frf_v1</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS024FRF-V1 (multi-sensor).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs044frf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs044frf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs044frf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS044FRF (rain detector).</p>
+<p>Detects rain, does not measure it: the frame carries no rainfall totals,
+and RainPoint's product data declares none either.</p>
+<p>Every field is read structurally. Captured frames carry STA_BAT, STA_RSSI,
+STA_RAIN, STA_EVTIME, STA_ALARM and STA_REPTIME in that order.</p>
+<p>Based on a reporter's payload: 10#DC01E1CB0010B7DC73021A20FF0F46013C1A</p>
+<p>STA_EVTIME and STA_ALARM are deliberately not read. One reporter's event
+stamp predates the sensor's installation, so what it marks is unsettled,
+and no capture pairs a non-zero alarm with a known device state.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hcs0528arf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hcs0528arf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hcs0528arf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS0528ARF (pool temperature sensor).</p>
+<p>The registry's only entry for this model, and therefore the line every
+HCS0528ARF payload is dispatched through. It carried a no-cover pragma
+while MODEL_POOL held a second, shadowing entry for the same string; that
+entry is gone, so this line is covered through the registry like any
+other decoder rather than excused as an unreached stub.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hic801w" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hic801w</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hic801w</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an HIC801W 8-station irrigation controller status frame (10# prefix).</p>
+<p>Fields are located structurally with parse_entries, the same primitive
+the model-agnostic decoder itself calls, rather than a hand-rolled
+byte-offset walk: registering this model in HAND_WRITTEN_MODELS locks it
+out of the model-agnostic path by construction, so reaching for that
+decoder from inside this one would blur the boundary that set exists to
+draw.</p>
+<p>STA_WATER_ZONES is read per byte, never as its declared S32: b0 is the
+running station number (1-based, 0 meaning none, never a bitmask -
+station 3 reads 03 not 04), b1 is the bitmask of stations enrolled in the
+running program, b2 is the bitmask of stations already completed, and b3
+is 00 in all 22 captures across both units with an unknown meaning. A
+non-zero b3 is rejected outright: it means the per-byte reading is not
+the one the evidence covers, most likely a &gt;8-station sibling or a
+firmware using the high half, and this is the one decision that can make
+a real device go dark, which is why the rejection raises rather than
+failing silently.</p>
+<p>STA_TS_DET (field 38) arrives 2 bytes wide against a declared 4 in every
+capture from both units, so it is never width-checked and never read: a
+width check there would reject every real frame, and its meaning is
+unpinned regardless.</p>
+<p>No key is ever added for STA_RAIN, STA_RH, STA_TS_DET or b3, not even as
+an attribute, so no downstream surface can pick up a reading whose
+meaning is unverified.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hic1208w" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hic1208w</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hic1208w</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an HIC1208W 8-station irrigation controller status frame (11# prefix).</p>
+<p>Same readings and output shape as decode_hic801w. A non-zero field 36, or a
+high byte in fields 33 to 35, is rejected for the reason decode_hic801w
+rejects a non-zero b3. STA_EVTIME is the run end: the owner's HA activity
+log shows both program frames arriving exactly 600 s before their stamp.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_htv145frf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_htv145frf</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv145frf</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode a single-outlet water timer status frame (10# prefix).</p>
+<p>Covers the HTV113FRF, HTV145FRF and HTV157B: one outlet, one record of
+each datapoint, and no per-record dp_id, so records key on the structural
+field index alone. Read through parse_entries rather than a fixed-width
+marker table, because the HTV157B writes a 4-byte duration where the other
+two write 2 and a width table mis-frames it.</p>
+<p>hub_online comes from zone presence, the same evidence decode_htv210b and
+the HTV213 fallback use. The 0xDC record these frames carry is the STA_BAT
+flag, not an online state; reading it as one hid the battery flag and
+gated valve availability on a charge reading.</p>
+<p>Output shape matches the other valve decoders (type "valve_hub" with a
+zones dict) so valve.py and number.py consume it unchanged.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_htv210b" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_htv210b</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv210b</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an HTV210B valve status frame (11# prefix, hub-paired).</p>
+<p>The HTV210B is a Bluetooth valve that becomes an ordinary RF sub-device
+once paired through a hub; Bluetooth-only, it reports nothing to the cloud
+at all, so this decoder only ever sees hub-paired frames. The frame is the
+same self-describing record stream the generic decoder walks, so records
+are located structurally: this firmware writes records in widths the
+HTV213 family does not (a 4-byte duration), and the walk handles both.</p>
+<p>hub_online comes from zone presence, the same evidence the HTV213 decoder
+falls back on: this model's dp 0x18 record is its battery flag, not an
+online state, so there is no dedicated record to read.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_htv210b_dp_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_htv210b_dp_state</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv210b_dp_state</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode the comma-form <code>state</code> blob <code>controlWorkModeDP</code> returns.</p>
+<p>The response carries a leading mode digit, a comma, then the same
+self-describing record stream <code>decode_htv210b</code> walks -- but with no
+per-record dp_id, since the response describes exactly one zone rather
+than the whole hub. <code>parse_entries</code> is therefore called with
+<code>dp_id_prefixed=False</code> here, not True as in the poll-path decoder.</p>
+<p>Returns a single zone dict with exactly the four keys
+<code>_zone_from_reads</code> produces (<code>open</code>, <code>duration_seconds</code>,
+<code>state_raw</code>, <code>event_time</code>): no <code>type</code>, <code>rssi_dbm</code>,
+<code>battery_flag</code>, <code>zones</code> wrapper, or port field, because the blob does
+not carry those and does not say which zone it describes -- the
+commanded port comes from the caller. Raises RainPointDecodeError on
+malformed input (no comma, an odd-length or empty hex body, or a body
+with no work-state record).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_htv213frf_valve" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_htv213frf_valve</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_htv213frf_valve</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HTV213FRF/HTV245FRF valve hub payload.</p>
+<p>These devices support two formats:
+1. Hex format (11#... or 01#...) - <code>[dp_id][header][value...]</code> records, walked
+   structurally
+2. ASCII format (1,-84,1;...) - uses comma-separated values</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hws019wrf_v2" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hws019wrf_v2</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hws019wrf_v2</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HWS019WRF-V2 (Display Hub) CSV/semicolon payload.
+Example: '1,0,1;707(707/694/1),42(42/39/1),P=9709(9709/9701/1),'</p>
+<p>Format: current_value(day-max/day-min/unknown)
+- 707 = current temperature (70.7°F)
+- 42 = current humidity (42%)
+- P=9709 = current pressure (970.9 mb)</p>
+<p>The bracketed triple is the running daily max and min, in the same units as
+the current value. In the sample above the max equals the current value for
+all three readings, which is what a reading sitting at its daily high looks
+like, so that sample alone cannot distinguish max/min from a repeat of the
+current value.</p>
+<p>The ordering is fixed by captures where the pair straddles the current
+value. Those captures come from outside this repo, so they are cited here
+rather than left as an unexplained assertion:</p>
+<p>brettmeyerowitz/homeassistant-homgar
+    tests/fixtures/payloads/HWS019WRF-V2.json
+    '1,0,1;758(798/750/1),54(54/46/1),P=8569(8569/8540/1),'   750 &lt; 758 &lt; 798
+  Remboooo/homgarapi
+    homgarapi/devices.py
+    '755(1020/588/1),54(91/24/1),'                            588 &lt; 755 &lt; 1020</p>
+<p>Across 28 hub and air-sensor samples from those sources, no value violates
+min &lt;= current &lt;= max and 7 straddle outright. This supersedes the earlier
+'current/min_or_max/count' reading, which was a deliberate hedge recorded
+when the ordering was still unverified.</p>
+<p>The third field is 1 in every sample seen so far and its meaning is
+unknown, so it is preserved verbatim rather than named.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_moisture_full" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_moisture_full</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_moisture_full</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS021FRF (moisture + temp + lux).</p>
+<p>Supports two formats:
+1. Hex format (10#...) - standard TLV structure
+2. ASCII format (1,-73,1;694,70,G=292478) - comma-separated values</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_moisture_simple" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_moisture_simple</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_moisture_simple</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS026FRF (moisture-only) payload.
+Layout after '10#':
+b0 = 0xE1
+b1 = RSSI (signed int8)
+b2 = 0x00
+b3 = 0xDC
+b4 = 0x01
+b5 = 0x88  (moisture tag)
+b6 = moisture % (0-100)
+b7.. = trailing STA_REPTIME record (0xFF 0x0F + 4-byte packed wall clock)</p>
+<p>Based on actual payload: 10#E1C600DC01881AFF0F5E21F718
+E1 C6 00 DC 01 88 1A FF 0F 5E 21 F7 18
+b[1]=0xC6=198-256=-58 RSSI
+b[4]=0x01 STA_BAT flag
+b[6]=0x1A=26% moisture</p>
+<p>The offsets above are the frame's record boundaries: this is the same
+self-describing encoding the 11# frames use, without the per-record dp_id.
+Battery and report time are read structurally rather than at these fixed
+offsets, so a firmware that reorders or omits a record cannot silently
+shift them onto another datapoint's bytes.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_packed_timestamp" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_packed_timestamp</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_packed_timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode a packed wall-clock stamp into an ISO string, or None if unusable.</p>
+<p>The 4-byte 0xB7 records hold a little-endian word whose bit fields are,
+from the top: year (offset from 2020), month, day, hour, minute, second.
+Two independent captures confirm the layout - one frame's trailing stamp
+decodes to the day that capture was taken, and a mid-run frame's zone
+event time is exactly that frame's report time plus the zone's remaining
+duration.</p>
+<p>The stamp carries no timezone and the device appears to report local wall
+time, so the returned string is deliberately naive: labelling it UTC would
+shift every reading by the viewer's offset. A zero value means "no event"
+and yields None, as does any word whose fields do not form a real date.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_pool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_pool</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_pool</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode the HCS0528ARF / HCS015ARF pool temperature payload.</p>
+<p>The frame is walked structurally by dpCode rather than read at fixed
+offsets, because the leading bytes are not a datapoint record and a
+positional read lands on them. The catalog declares exactly STA_TEM,
+STA_TREND, STA_BAT and STA_REPTIME for these models.</p>
+<p>STA_TEM is signed and carries Fahrenheit x 10 regardless of the unit the
+RainPoint app is set to display: a reporter running the app in Celsius
+confirmed a raw 622 against an app reading of 16.8 C.</p>
+<p>STA_TREND is left undecoded. No capture pairs its value with a known
+direction, and nothing reads it.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_pool_plus" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_pool_plus</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_pool_plus</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode the HCS015ARF+ pool and ambient temperature/humidity payload.</p>
+<p>A dp_id-framed stream: each read is keyed on (dp_id, field) and width-checked,
+so a record from another datapoint leaves its reading None. Temperatures are
+signed Fahrenheit x 10; ranges pack low then high. The frame has no RSSI record.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_rain" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_rain</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_rain</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode HCS012ARF (rain gauge).
+Layout after '10#':
+b0 = 0xE1
+b1 = 0x00 (seems constant in your samples)
+b2 = 0x00
+b3,4 = FD,04 ; b5,b6 = lastHour raw<em>10 LE
+b7,8 = FD,05 ; b9,b10 = last24h raw</em>10 LE
+b11,12 = FD,06 ; b13,b14 = last7d raw<em>10 LE
+b15,16 = DC,01
+b17 = 0x97 ; b18,b19 = total raw</em>10 LE
+b20,b21 = 0x00,0x00
+b22..b27 = trailing STA_REPTIME record (0xFF 0x0F + 4-byte packed wall clock)</p>
+<p>Battery is the STA_BAT record at b15,b16, read structurally rather than at
+these offsets; the 0xFF 0x0F pair is that trailing record's extended-type
+header, not a battery word.</p>
+<p>Based on actual payload: 10#E10000FD040000FD054E07FD064E07DC01974E070000FF0F0410F718
+E1 00 00 FD 04 00 00 FD 05 4E 07 FD 06 4E 07 DC 01 97 4E 07 00 00 FF 0F 04 10 F7 18
+b[5:6]=0x0000=0.0mm last hour
+b[9:10]=0x074E=1870mm<em>10 → 187.0mm last 24h
+b[13:14]=0x074E=1870mm</em>10 → 187.0mm last 7d
+b[18:19]=0x074E=1870mm*10 → 187.0mm total</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_temphum" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_temphum</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_temphum</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode the HCS014ARF temperature and humidity payload.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_unknown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_unknown</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_unknown</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode unknown device.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_valve_hub" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_valve_hub</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_valve_hub</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an irrigation valve hub TLV payload (e.g. HTV0540FRF).</p>
+<p>Confirmed DP map (derived from live payload capture):
+- Zone N state DP   = _VALVE_HUB_DP_HUB_STATE + N  (0x19 = zone 1, 0x1A = zone 2, ...)
+- Zone N duration DP = _VALVE_HUB_DP_BASE_DURATION + N (0x25 = zone 1, 0x26 = zone 2, ...)</p>
+<p>DP 0x18 itself is the STA_BAT flag, not a link state, so hub_online comes
+from zone presence the way every sibling valve decoder derives it. Reading
+that byte as an online state took every zone unavailable on a hub whose
+batteries had gone low.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_generic" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_generic</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_generic</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">model_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Best-effort, model-agnostic decode of a payload for diagnostics.</p>
+<p>Returns a dict shaped as::</p>
+<div class="highlight"><pre><span></span><code>{
+    "decoder": "generic-tlv",
+    "dp_id_prefixed": bool,
+    "fields": [
+        {"name": "STA_BAT", "index": 31, "dp_id": 24,
+         "raw": "01", "value": 1},
+        ...
+    ],
+    "field_names": ["STA_BAT", "STA_WKSTATE", "STA_DURATION", ...],
+}
+</code></pre></div>
+<p>On any parse failure it returns <code>{"decoder": "generic-tlv", "error": ...}</code>
+- it never raises, so a malformed payload surfaces as an error field rather
+than an exception the caller has to catch.</p>
+<p>A payload using the comma-and-semicolon ASCII framing (<code>[flags],[rssi],
+[flags];...</code>) is read for its header only. The result carries both
+"error" and "fields" together - unlike the hex failure paths, which
+carry "error" alone - because the header rssi is a genuine reading even
+though the body is declined. "fields" holds at most one entry, a
+synthetic <code>STA_RSSI</code> field with "index", "dp_id" and "raw" all
+<code>None</code> (there is no byte-stream position behind a header-derived
+value) or is empty when the header rssi is non-negative or unparseable.
+"ascii_framed" is <code>True</code> on this result and absent - never <code>False</code> -
+on every hex result; see <code>is_ascii_declined</code>. The catalog annotation
+step below never runs for an ASCII result: a header-derived field has no
+structural index for it to match against.</p>
+<p>When <code>model</code> is given, each field whose position matches an entry in the
+committed product catalog for that model additionally carries a "catalog"
+sub-dict: <code>{"dp_port": ..., "data_type": ..., "declared_width": ...,
+"signed": ..., "port_number": ..., "width_mismatch": bool}</code>. Both
+"declared_width" and "signed" are None when RainPoint does not declare
+them. The catalog only annotates - a field's "value"
+and "raw" are never modified by this step. A field with no catalog match,
+a model with no catalog entry, or a model of None all leave the field
+dict exactly as it is without <code>model</code> (no "catalog" key at all).</p>
+<p><code>model_code</code> disambiguates models RainPoint maps to several codes whose
+port counts differ. Passing it is what lets the lookup pick the right
+variant; omitting it for such a model yields no annotation rather than a
+coin-flip between variants.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.is_ascii_declined" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_ascii_declined</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">is_ascii_declined</span><span class="p">(</span><span class="n">generic</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>True when a decode_generic result went through the declined-ASCII branch.</p>
+<p>Public-named rather than underscore-prefixed to match has_declared_width,
+the existing guard in this codebase that crosses a module boundary for
+the same reason: generic_control's readback needs to refuse an
+ASCII-framed result explicitly rather than relying on its fields list
+happening to be run-state-free.</p>
+<p>Fails closed on None, on a non-dict, and on any hex result, because the
+marker is never set to False - only left absent - on those. A caller
+cannot distinguish "this was a hex result" from "this was never decoded"
+from this function's return value alone, and must not try.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_packed_report_time" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_packed_report_time</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_packed_report_time</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Unpack a 32-bit STA_REPTIME word into an ISO-8601 local wall-clock string.</p>
+<p>Bit layout, most significant first: 6 bits year (from
+<code>_REPORT_TIME_BASE_YEAR</code>), 4 month, 5 day, 5 hour, 6 minute, 6 second.
+The value carries no UTC offset, so the result is deliberately naive: it is
+the device's own wall clock, not a point on the timeline. Out-of-range
+fields (a malformed or misaligned frame) yield None rather than a
+fabricated date.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>
