@@ -287,17 +287,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-a-second-account" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Use a second account
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#license" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -865,17 +854,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-a-second-account" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Use a second account
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#license" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -912,8 +890,8 @@
 <a href="https://codecov.io/gh/funkadelic/aiorainpoint"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/funkadelic/aiorainpoint?logo=codecov" /></a>
 <a href="https://pypi.org/project/aiorainpoint/"><img alt="PyPI" src="https://img.shields.io/pypi/v/aiorainpoint?logo=pypi" /></a>
 <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/funkadelic/aiorainpoint.svg" /></a></p>
-<p>Async Python client for the RainPoint Smart+ cloud API. It covers the REST endpoints, the MQTT push channel and the payload decoders for RainPoint valves, sensors and hubs. It is the client behind the <a href="https://github.com/funkadelic/ha-rainpoint">RainPoint Cloud</a> Home Assistant integration.</p>
-<p>The API reference is at <a href="https://funkadelic.github.io/aiorainpoint/">funkadelic.github.io/aiorainpoint</a>.</p>
+<p><code>aiorainpoint</code> is an asynchronous Python library that is a client for the RainPoint Smart+ cloud API. It manages communication with RainPoint hardware, including hubs, valves, and sensors (soil, rain, CO2, temperature/humidity). The library handles device management, state polling, push notifications via MQTT, and the decoding of proprietary device payloads. It is the client behind the <a href="https://github.com/funkadelic/ha-rainpoint">RainPoint Cloud</a> Home Assistant integration.</p>
+<p>Guides and the API reference are at <a href="https://funkadelic.github.io/aiorainpoint/">funkadelic.github.io/aiorainpoint</a>.</p>
 <p>This project is not affiliated with or endorsed by RainPoint.</p>
 <h2 id="install">Install</h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>aiorainpoint
@@ -938,9 +916,6 @@
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
-<p>The client logs in on the first call and logs in again five minutes before the token expires, or on the next call after the cloud rejects the session. Cloud errors raise <code>RainPointApiError</code>. A login refused for rate limiting raises its subclass <code>RainPointThrottledError</code>, which carries <code>retry_after</code> in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises <code>RainPointDecodeError</code>, a <code>ValueError</code>; <code>decode_generic</code> returns an <code>error</code> key instead.</p>
-<h2 id="use-a-second-account">Use a second account</h2>
-<p>The cloud keeps one session per account, so logging in here can sign out the RainPoint app on the same account. Create a second account, invite it to your home from the app, and give that one to the client.</p>
 <h2 id="license">License</h2>
 <p>MIT</p>
 

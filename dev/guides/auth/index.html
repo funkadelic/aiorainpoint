@@ -352,6 +352,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#use-a-second-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Use a second account
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-the-token-across-restarts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -869,6 +880,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#use-a-second-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Use a second account
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-the-token-across-restarts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -936,7 +958,23 @@
 <h2 id="logging-in">Logging in</h2>
 <p><code>RainPointClient</code> takes the account's country calling code (without the plus sign), its email and password, and an <code>aiohttp.ClientSession</code> you own. Pass <code>app_code=1</code> for a HomGar app account; the default, <code>2</code>, is RainPoint.</p>
 <p>There is no separate login step. Each API call (<code>list_homes</code>, <code>get_devices_by_hid</code>, the status and firmware reads, the parameter updates and the control methods) calls <code>ensure_logged_in()</code> first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.</p>
-<p>The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Use a second account invited to your home, as the <a href="../../#use-a-second-account">home page</a> describes.</p>
+<p>The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account.</p>
+<h2 id="use-a-second-account">Use a second account</h2>
+<p>Rather than giving the client your primary RainPoint credentials, create a second account and invite it to your home. Your phone keeps the original account signed in and the client uses the member account, so both stay signed in at the same time.</p>
+<ol>
+<li>
+<p>In the RainPoint app, sign out and create a new account with a different email address (any mailbox you control works).</p>
+<p>Gmail and many other providers deliver <code>you+anything@example.com</code> to the same inbox as <code>you@example.com</code>. If your main login is <code>user@example.com</code>, you can sign up the second account as <code>user+rainpoint@example.com</code> and get both accounts' mail in one inbox. RainPoint treats them as separate accounts.</p>
+</li>
+<li>
+<p>Sign back in with your original account.</p>
+</li>
+<li>Go to Me &gt; Home management &gt; your home &gt; Members &gt; Invite, and invite the new account's email.</li>
+<li>Accept the invitation from the new account, in a separate session or on another device.</li>
+<li>Sign back in to your original account on your phone and leave it there.</li>
+<li>Pass the new account's email and password to <code>RainPointClient</code>.</li>
+</ol>
+<p>From then on the client's logins never sign out your phone. Invited members share the same home, so the new account reaches every device and zone the original one does.</p>
 <h2 id="keeping-the-token-across-restarts">Keeping the token across restarts</h2>
 <p><code>export_tokens()</code> returns the token state as a dict with the keys <code>token</code>, <code>refresh_token</code> and <code>token_expires_at</code> (epoch seconds). Store it, and hand it to <code>restore_tokens()</code> on a new client before its first call to skip the login. A restored token within five minutes of its expiry is replaced by a login on that first call.</p>
 <p>A restored token that the cloud has already revoked is rejected on first use and replaced as described below.</p>
