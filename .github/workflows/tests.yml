@@ -145,6 +145,8 @@ jobs:
   # Newest supported Python. Alone reports to Codecov and Sonar, so they report once.
   test:
     runs-on: ubuntu-latest
+    outputs:
+      test-count: ${{ steps.test-count.outputs.count }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -190,37 +192,16 @@ jobs:
           report_type: test_results
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      # The README test-count badge reads a gist, updated only on pushes to main.
-      # GIST_TOKEN is a PAT with the gist scope; GITHUB_TOKEN cannot write gists.
       - name: Count tests
         id: test-count
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: |
-          if [ -z "$GIST_TOKEN" ]; then
-            echo "GIST_TOKEN is not set; leaving the badge at its last value."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "publish=true" >> "$GITHUB_OUTPUT"
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import xml.etree.ElementTree as ET
 
           suites = ET.parse("junit.xml").getroot().iter("testsuite")
           print(f"count={sum(int(s.get('tests', 0)) for s in suites)}")
           PY
-
-      - name: Publish the test-count badge
-        if: steps.test-count.outputs.publish == 'true'
-        uses: schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
-        with:
-          auth: ${{ secrets.GIST_TOKEN }}
-          gistID: e814bc9b80ce48781f29b860011051d9
-          filename: aiorainpoint-tests.json
-          label: tests
-          message: ${{ steps.test-count.outputs.count }}
-          color: blue
 
       # Skip the scan when a pull request touches nothing Sonar reads. Pushes to
       # main always analyze so the new-code baseline stays current.
@@ -259,3 +240,26 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  # The README test-count badge reads a gist. Its own job, so the gist token never
+  # shares a runner with repository code and a failed publish cannot skip Sonar.
+  # GIST_TOKEN is a PAT with the gist scope; GITHUB_TOKEN cannot write gists.
+  test-count-badge:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+
+    steps:
+      - name: Publish the test-count badge
+        if: env.GIST_TOKEN != ''
+        uses: schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
+        with:
+          auth: ${{ secrets.GIST_TOKEN }}
+          gistID: e814bc9b80ce48781f29b860011051d9
+          filename: aiorainpoint-tests.json
+          label: tests
+          message: ${{ needs.test.outputs.test-count }}
+          color: blue
