@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.0](https://github.com/funkadelic/aiorainpoint/compare/v0.4.1...v1.0.0) (2026-12-01)
+
+
+### Added
+
+* read HIC1208W station controller status ([#61](https://github.com/funkadelic/aiorainpoint/issues/61)) ([0d7e592](https://github.com/funkadelic/aiorainpoint/commit/0d7e5928a25ffbf8b6d19a3da2326c8f7d27fe9a))
+
+
+### Other Changes
+
+* add status badges to the README ([#64](https://github.com/funkadelic/aiorainpoint/issues/64)) ([9b48e7c](https://github.com/funkadelic/aiorainpoint/commit/9b48e7cd42a7aacf997ab9e53a9fb6cf0345f9e2))
+* cut the next release as 1.0.0 ([#63](https://github.com/funkadelic/aiorainpoint/issues/63)) ([3ed6de3](https://github.com/funkadelic/aiorainpoint/commit/3ed6de3561a2e53678c13f18c8d64609fa001f69))
+* move session and error notes out of the README ([#65](https://github.com/funkadelic/aiorainpoint/issues/65)) ([0d22532](https://github.com/funkadelic/aiorainpoint/commit/0d22532151c48f37ea4f0e46db5738e7efd40f76))
+
 ## [0.4.1](https://github.com/funkadelic/aiorainpoint/compare/v0.4.0...v0.4.1) (2026-11-30)
 
 
