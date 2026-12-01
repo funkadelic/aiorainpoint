@@ -6,7 +6,7 @@
 [![PyPI](https://img.shields.io/pypi/v/aiorainpoint?logo=pypi)](https://pypi.org/project/aiorainpoint/)
 [![License](https://img.shields.io/github/license/funkadelic/aiorainpoint.svg)](LICENSE)
 
-Async Python client for the RainPoint Smart+ cloud API. It covers the REST endpoints, the MQTT push channel and the payload decoders for RainPoint valves, sensors and hubs. It is the client behind the [RainPoint Cloud](https://github.com/funkadelic/ha-rainpoint) Home Assistant integration.
+`aiorainpoint` is an asynchronous Python library that is a client for the RainPoint Smart+ cloud API. It manages communication with RainPoint hardware, including hubs, valves, and sensors (soil, rain, CO2, temperature/humidity). The library handles device management, state polling, push notifications via MQTT, and the decoding of proprietary device payloads. It is the client behind the [RainPoint Cloud](https://github.com/funkadelic/ha-rainpoint) Home Assistant integration.
 
 Guides and the API reference are at [funkadelic.github.io/aiorainpoint](https://funkadelic.github.io/aiorainpoint/).
 
