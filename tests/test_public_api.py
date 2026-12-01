@@ -32,6 +32,7 @@ EXPECTED_PUBLIC_NAMES = {
     "decode_hcs024frf_v1",
     "decode_hcs044frf",
     "decode_hcs0528arf",
+    "decode_hic1208w",
     "decode_hic801w",
     "decode_htv145frf",
     "decode_htv210b",

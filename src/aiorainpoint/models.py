@@ -28,6 +28,7 @@ __all__ = [
     "HCS0528ARF",
     "HCS0530THO",
     "HIC801W",
+    "HIC1208W",
     "HTP115FRF",
     "HTP160FRF",
     "HTV0540FRF",
@@ -77,6 +78,7 @@ HTV445FRF = "HTV445FRF"  # 4-zone irrigation valve
 HTV0540FRF = "HTV0540FRF"  # Multi-zone valve hub
 HTV210B = "HTV210B"  # Bluetooth valve, reports over RF once hub-paired
 HIC801W = "HIC801W"  # 8-station controller; catalog variant 279 carries the stations
+HIC1208W = "HIC1208W"  # 8-station controller, HIC801W readings in an 11# frame; read-only
 
 # Hubs
 HWS019WRF_V2 = "HWS019WRF-V2"  # Irrigation display hub
@@ -124,10 +126,15 @@ class ModelSpec:
     control_endpoint: ControlEndpoint | None = None
 
     def __post_init__(self) -> None:
-        """Require both control fields on a controllable family and neither elsewhere."""
+        """Require both control fields on a controllable family and neither elsewhere.
+
+        A station controller may omit both, as a read-only row.
+        """
         controlled = self.family in _CONTROLLED_FAMILIES
         stated = (self.duration_unit is not None, self.control_endpoint is not None)
-        if stated != (controlled, controlled):
+        # A station controller may be read-only until its control is verified on hardware.
+        read_only = self.family is Family.STATION_CONTROLLER and stated == (False, False)
+        if stated != (controlled, controlled) and not read_only:
             raise ValueError(f"{self.family} needs duration_unit and control_endpoint {'set' if controlled else 'unset'}")
 
 
@@ -167,6 +174,7 @@ MODELS: Mapping[str, ModelSpec] = MappingProxyType(
         HTV0540FRF: _valve(_d.decode_valve_hub, Family.VALVE_HUB),
         HTV210B: _valve(_d.decode_htv210b, Family.BT_VALVE, ControlEndpoint.WORK_MODE_DP),
         HIC801W: ModelSpec(_d.decode_hic801w, Family.STATION_CONTROLLER, DurationUnit.MINUTES, ControlEndpoint.WORK_MODE),
+        HIC1208W: ModelSpec(_d.decode_hic1208w, Family.STATION_CONTROLLER),
         HWS019WRF_V2: ModelSpec(_d.decode_hws019wrf_v2, Family.DISPLAY_HUB),
     }
 )

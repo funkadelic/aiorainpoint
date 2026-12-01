@@ -328,6 +328,33 @@
     "report_time_raw": 420957076,
     "type": "co2"
   },
+  "HIC1208W SAMPLE_HIC1208W_IDLE_PAYLOAD": {
+    "current_station": 0,
+    "decoder": "hic1208w_hex",
+    "program_stations": [],
+    "program_stations_completed": [],
+    "raw_bytes": "85e5000065108afbffff000082d80077af0000000079b7002042006e880086e9000087ed000088f10000",
+    "rssi_dbm": null,
+    "run_duration_seconds": 0,
+    "run_ends_at": null,
+    "type": "irrigation_controller"
+  },
+  "HIC1208W SAMPLE_HIC1208W_PROGRAM_ZONE2_PAYLOAD": {
+    "current_station": 2,
+    "decoder": "hic1208w_hex",
+    "program_stations": [
+      1,
+      2
+    ],
+    "program_stations_completed": [
+      1
+    ],
+    "raw_bytes": "85e5020065108afbffff000082d82177af5802000079b734c8fc1a6e880086e9030087ed010088f10000",
+    "rssi_dbm": null,
+    "run_duration_seconds": 600,
+    "run_ends_at": "2026-11-30T12:32:52",
+    "type": "irrigation_controller"
+  },
   "HIC801W SAMPLE_HIC801W_IDLE_PAYLOAD": {
     "current_station": 0,
     "decoder": "hic801w_hex",

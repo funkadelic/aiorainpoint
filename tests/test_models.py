@@ -14,13 +14,14 @@ from aiorainpoint.models import (
 
 
 class TestModelSpec:
-    """Control fields are required on controllable families and refused elsewhere."""
+    """Control fields are required on controllable families (a station controller may omit both) and refused elsewhere."""
 
     @pytest.mark.parametrize(
         ("family", "unit", "endpoint"),
         [
             (Family.ZONE_VALVE, None, ControlEndpoint.WORK_MODE),
             (Family.STATION_CONTROLLER, DurationUnit.MINUTES, None),
+            (Family.STATION_CONTROLLER, None, ControlEndpoint.WORK_MODE),
             (Family.SENSOR, DurationUnit.SECONDS, None),
             (Family.DISPLAY_HUB, None, ControlEndpoint.WORK_MODE),
         ],
@@ -28,6 +29,9 @@ class TestModelSpec:
     def test_mismatched_control_fields_raise(self, family, unit, endpoint):
         with pytest.raises(ValueError, match=family.value):
             ModelSpec(decode_rain, family, unit, endpoint)
+
+    def test_station_controller_may_be_read_only(self):
+        assert ModelSpec(decode_rain, Family.STATION_CONTROLLER).control_endpoint is None
 
     def test_table_rejects_writes(self):
         with pytest.raises(TypeError):
