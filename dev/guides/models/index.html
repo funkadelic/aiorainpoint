@@ -1019,13 +1019,18 @@
 <td>station_controller</td>
 </tr>
 <tr>
+<td>HIC1208W</td>
+<td>8-station irrigation controller (read-only)</td>
+<td>station_controller</td>
+</tr>
+<tr>
 <td>HWS019WRF-V2</td>
 <td>Display hub</td>
 <td>display_hub</td>
 </tr>
 </tbody>
 </table>
-<p>Each <code>ModelSpec</code> row states its decoder and family. Valves and the controller also state the unit their run duration is read in and the endpoint their commands go through. Nothing in a row comes from the cloud's product catalog, so a catalog that fails to load cannot change how a supported device decodes or is driven.</p>
+<p>Each <code>ModelSpec</code> row states its decoder and family. Valves and the HIC801W controller also state the unit their run duration is read in and the endpoint their commands go through. The HIC1208W row states neither: it reads status only, and nothing in this package can send it commands yet. Nothing in a row comes from the cloud's product catalog, so a catalog that fails to load cannot change how a supported device decodes or is driven.</p>
 <h2 id="controlling-a-valve">Controlling a valve</h2>
 <p>Send commands to the endpoint the row names:</p>
 <ul>

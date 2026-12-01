@@ -716,6 +716,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic1208w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic1208w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aiorainpoint.decode_htv145frf" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1254,6 +1265,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aiorainpoint.decode_hic1208w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        decode_hic1208w
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aiorainpoint.decode_htv145frf" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1781,6 +1803,30 @@ unpinned regardless.</p>
 <p>No key is ever added for STA_RAIN, STA_RH, STA_TS_DET or b3, not even as
 an attribute, so no downstream surface can pick up a reading whose
 meaning is unverified.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.decode_hic1208w" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">decode_hic1208w</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">decode_hic1208w</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode an HIC1208W 8-station irrigation controller status frame (11# prefix).</p>
+<p>Same readings and output shape as decode_hic801w. A non-zero field 36, or a
+high byte in fields 33 to 35, is rejected for the reason decode_hic801w
+rejects a non-zero b3. STA_EVTIME is the run end: the owner's HA activity
+log shows both program frames arriving exactly 600 s before their stamp.</p>
 
 
     </div>
