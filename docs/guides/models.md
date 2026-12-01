@@ -38,9 +38,10 @@ A decoder returns a dict of that device's fields, and raises `RainPointDecodeErr
 | HTV0540FRF | Irrigation valve hub | valve_hub |
 | HTV210B | Bluetooth-capable valve | bt_valve |
 | HIC801W | 8-station irrigation controller | station_controller |
+| HIC1208W | 8-station irrigation controller (read-only) | station_controller |
 | HWS019WRF-V2 | Display hub | display_hub |
 
-Each `ModelSpec` row states its decoder and family. Valves and the controller also state the unit their run duration is read in and the endpoint their commands go through. Nothing in a row comes from the cloud's product catalog, so a catalog that fails to load cannot change how a supported device decodes or is driven.
+Each `ModelSpec` row states its decoder and family. Valves and the HIC801W controller also state the unit their run duration is read in and the endpoint their commands go through. The HIC1208W row states neither: it reads status only, and nothing in this package can send it commands yet. Nothing in a row comes from the cloud's product catalog, so a catalog that fails to load cannot change how a supported device decodes or is driven.
 
 ## Controlling a valve
 
