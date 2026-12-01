@@ -1,6 +1,7 @@
 # aiorainpoint
 
 [![Build](https://github.com/funkadelic/aiorainpoint/actions/workflows/tests.yml/badge.svg)](https://github.com/funkadelic/aiorainpoint/actions/workflows/tests.yml)
+[![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Ffunkadelic%2Fe814bc9b80ce48781f29b860011051d9%2Fraw%2Faiorainpoint-tests.json)](https://app.codecov.io/gh/funkadelic/aiorainpoint/tests/main)
 [![Codecov](https://img.shields.io/codecov/c/github/funkadelic/aiorainpoint?logo=codecov)](https://codecov.io/gh/funkadelic/aiorainpoint)
 [![PyPI](https://img.shields.io/pypi/v/aiorainpoint?logo=pypi)](https://pypi.org/project/aiorainpoint/)
 [![License](https://img.shields.io/github/license/funkadelic/aiorainpoint.svg)](LICENSE)
