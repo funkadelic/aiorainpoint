@@ -8,7 +8,7 @@
 
 Async Python client for the RainPoint Smart+ cloud API. It covers the REST endpoints, the MQTT push channel and the payload decoders for RainPoint valves, sensors and hubs. It is the client behind the [RainPoint Cloud](https://github.com/funkadelic/ha-rainpoint) Home Assistant integration.
 
-The API reference is at [funkadelic.github.io/aiorainpoint](https://funkadelic.github.io/aiorainpoint/).
+Guides and the API reference are at [funkadelic.github.io/aiorainpoint](https://funkadelic.github.io/aiorainpoint/).
 
 This project is not affiliated with or endorsed by RainPoint.
 
@@ -41,12 +41,6 @@ async def main() -> None:
 
 asyncio.run(main())
 ```
-
-The client logs in on the first call and logs in again five minutes before the token expires, or on the next call after the cloud rejects the session. Cloud errors raise `RainPointApiError`. A login refused for rate limiting raises its subclass `RainPointThrottledError`, which carries `retry_after` in seconds. Network errors come through as aiohttp's own exceptions. A model's decoder that cannot read a payload raises `RainPointDecodeError`, a `ValueError`; `decode_generic` returns an `error` key instead.
-
-## Use a second account
-
-The cloud keeps one session per account, so logging in here can sign out the RainPoint app on the same account. Create a second account, invite it to your home from the app, and give that one to the client.
 
 ## License
 

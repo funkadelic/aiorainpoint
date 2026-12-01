@@ -6,7 +6,7 @@
 
 There is no separate login step. Each API call (`list_homes`, `get_devices_by_hid`, the status and firmware reads, the parameter updates and the control methods) calls `ensure_logged_in()` first. That logs in when the client holds no token or the token is within five minutes of its expiry. Concurrent callers wait on one login rather than each sending their own; if it fails, each tries again in turn.
 
-The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Use a second account invited to your home, as the [home page](../index.md#use-a-second-account) describes.
+The cloud keeps one session per account, so a login here can sign out the RainPoint app on the same account. Create a second account, invite it to your home from the app, and give that one to the client.
 
 ## Keeping the token across restarts
 
