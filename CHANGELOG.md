@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.1](https://github.com/funkadelic/aiorainpoint/compare/v1.0.0...v1.0.1) (2026-12-05)
+
+
+### Other Changes
+
+* bump SonarSource/sonarqube-scan-action from 8.5.0 to 8.5.1 in the actions group ([#68](https://github.com/funkadelic/aiorainpoint/issues/68)) ([adc347d](https://github.com/funkadelic/aiorainpoint/commit/adc347d913bce0235470f345efd6a7fbddfba147))
+* bump zensical from 0.1.3 to 0.1.4 in the pip group ([#69](https://github.com/funkadelic/aiorainpoint/issues/69)) ([faebac8](https://github.com/funkadelic/aiorainpoint/commit/faebac8c3f6915b82d1d90a272c30b5933f6e04e))
+* stop pinning releases to 1.0.0 ([#66](https://github.com/funkadelic/aiorainpoint/issues/66)) ([6b6cde0](https://github.com/funkadelic/aiorainpoint/commit/6b6cde0462699d15644266e16aacba8311d36bc7))
+
 ## [1.0.0](https://github.com/funkadelic/aiorainpoint/compare/v0.4.1...v1.0.0) (2026-12-01)
 
 
