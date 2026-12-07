@@ -3004,7 +3004,7 @@
           "identity": "STA_RSSI"
         }
       ],
-      "hasDistribution": false,
+      "hasDistribution": true,
       "isMainDevice": true,
       "portNumber": 1
     }
@@ -3882,7 +3882,7 @@
           "identity": "STA_REPTIME"
         }
       ],
-      "hasDistribution": false,
+      "hasDistribution": true,
       "isMainDevice": false,
       "portNumber": 1
     }
