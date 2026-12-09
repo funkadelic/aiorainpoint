@@ -21,6 +21,7 @@ EXPECTED_PUBLIC_NAMES = {
     "UNCODED_VARIANT",
     "USAGE_GALLONS_PER_COUNT",
     "battery_flag_is_low",
+    "battery_flag_state",
     "battery_flag_to_percent",
     "decode_co2",
     "decode_flow_meter",

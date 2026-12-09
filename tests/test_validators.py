@@ -2,7 +2,7 @@
 
 import pytest
 
-from aiorainpoint import battery_flag_is_low, battery_flag_to_percent
+from aiorainpoint import battery_flag_is_low, battery_flag_state, battery_flag_to_percent
 from aiorainpoint._validators import _extract_battery_flag, _extract_rssi, _validate_payload, _validate_tag
 
 
@@ -168,7 +168,11 @@ class TestBatteryFlagIsLow:
         """Every low-battery event the cloud raised landed on a poll reading 2."""
         assert battery_flag_is_low(2) is True
 
-    @pytest.mark.parametrize("flag", [0, 3, 4, 255])
+    def test_flag_three_reads_as_low(self):
+        """3 is too low to operate, which is still low."""
+        assert battery_flag_is_low(3) is True
+
+    @pytest.mark.parametrize("flag", [0, 4, 255])
     def test_unproven_flags_read_as_unknown(self, flag):
         """Nothing places these on the scale, 0 included, so neither state is asserted.
 
@@ -180,6 +184,20 @@ class TestBatteryFlagIsLow:
     def test_missing_flag_reads_as_unknown(self):
         """A frame with no STA_BAT record yields no low-battery state."""
         assert battery_flag_is_low(None) is None
+
+
+class TestBatteryFlagState:
+    """Tests for battery_flag_state."""
+
+    @pytest.mark.parametrize(("flag", "state"), [(1, "ok"), (2, "low"), (3, "too_low_to_operate")])
+    def test_known_flags_map_to_keys(self, flag, state):
+        """1, 2 and 3 have observed meanings."""
+        assert battery_flag_state(flag) == state
+
+    @pytest.mark.parametrize("flag", [0, 4, 255, None])
+    def test_unproven_or_missing_flags_map_to_none(self, flag):
+        """Unobserved values and a missing record assert no state."""
+        assert battery_flag_state(flag) is None
 
 
 class TestValidateTag:

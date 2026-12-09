@@ -63,6 +63,7 @@ from ._utils import (
 )
 from ._validators import (
     battery_flag_is_low,
+    battery_flag_state,
     battery_flag_to_percent,
 )
 
@@ -77,6 +78,7 @@ __all__ = [
     "RainPointMqttClient",
     "RainPointThrottledError",
     "battery_flag_is_low",
+    "battery_flag_state",
     "battery_flag_to_percent",
     "decode_co2",
     "decode_flow_meter",

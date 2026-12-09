@@ -72,11 +72,13 @@ def _extract_battery_flag(b: bytes, *, dp_id_prefixed: bool = False) -> int | No
 #
 # 1 is the only value proven to mean a healthy cell, so it is the only one
 # this reads as normal, and an unobserved value must not become an affirmative
-# "not low" on a reading people build battery alerts against. 3 stays unmapped
-# for the same reason: one HTV113FRF frame reports it and nothing says where it
-# sits on the scale.
+# "not low" on a reading people build battery alerts against.
+#
+# 3 is too low to operate: an HTV213FRF read 2, then 3, then 1 after fresh
+# cells while the app showed "Battery too low to operate" (reported 2026-11-30).
 _BATTERY_FLAG_NOT_LOW = 1
 _BATTERY_FLAG_LOW = 2
+_BATTERY_FLAG_TOO_LOW = 3
 
 
 def battery_flag_to_percent(flag: int | None) -> int | None:
@@ -95,4 +97,16 @@ def battery_flag_is_low(flag: int | None) -> bool | None:
     """Map a raw STA_BAT flag to low/normal, or None when unproven."""
     if flag == _BATTERY_FLAG_NOT_LOW:
         return False
-    return True if flag == _BATTERY_FLAG_LOW else None
+    return True if flag in (_BATTERY_FLAG_LOW, _BATTERY_FLAG_TOO_LOW) else None
+
+
+_BATTERY_FLAG_STATES = {
+    _BATTERY_FLAG_NOT_LOW: "ok",
+    _BATTERY_FLAG_LOW: "low",
+    _BATTERY_FLAG_TOO_LOW: "too_low_to_operate",
+}
+
+
+def battery_flag_state(flag: int | None) -> str | None:
+    """Map a raw STA_BAT flag to a state key, or None when unproven."""
+    return _BATTERY_FLAG_STATES.get(flag) if flag is not None else None
