@@ -194,6 +194,13 @@ class TestBatteryFlagState:
         """1, 2 and 3 have observed meanings."""
         assert battery_flag_state(flag) == state
 
+    @pytest.mark.parametrize("flag", [*range(256), None])
+    def test_low_state_and_percent_agree(self, flag):
+        state = battery_flag_state(flag)
+        assert (battery_flag_is_low(flag) is None) == (state is None)
+        assert (battery_flag_is_low(flag) is False) == (state == "ok")
+        assert (battery_flag_to_percent(flag) == 100) == (state == "ok")
+
     @pytest.mark.parametrize("flag", [0, 4, 255, None])
     def test_unproven_or_missing_flags_map_to_none(self, flag):
         """Unobserved values and a missing record assert no state."""

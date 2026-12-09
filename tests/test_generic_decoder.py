@@ -25,7 +25,7 @@ from tests.payload_samples import (
 # hand-written decoder changes (a new model's decoder, say) move this
 # hash forward on purpose; the guard exists to catch decode_generic and its
 # helpers reaching back into this file, not to freeze it.
-_DECODERS_PY_SHA256 = "cd6abe4beca46823eb6423480ec5ba6bbde4020797d6060fbe45dfca886cc6f7"
+_DECODERS_PY_SHA256 = "f6de966df6f2213e11a2e0a21cd3caa6e2002b1be2156509e0144c4ebaf6ea2e"
 
 
 class TestDecodeGenericTLV:

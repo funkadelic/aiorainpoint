@@ -101,8 +101,8 @@ SAMPLE_HTV145_OPEN_PAYLOAD = "10#E1C200DC01D82120B7AE44E319ADB0049FA8020000FF0FA
 SAMPLE_HTV145_AFTER_RUN_PAYLOAD = "10#E1AE00DC01D80020B700000000AD00009FDB000000FF0F7212A71A"
 
 # HTV113FRF idle sample (issue #64): zone 1 closed, duration 0s, RSSI -63 dBm,
-# STA_BAT 3 -- a flag no capture pairs with a charge level, so it yields no
-# battery percentage.
+# STA_BAT 3 (too low to operate; no battery state was recorded with this
+# capture), which carries no charge level, so no battery percentage.
 SAMPLE_HTV113_IDLE_PAYLOAD = "10#E1C100DC03D80020B700000000AD00009F00000000FF0F9B40D319"
 
 # HTV157B idle samples from two reporters (issues #238 and #239). Same field
@@ -113,7 +113,7 @@ SAMPLE_HTV113_IDLE_PAYLOAD = "10#E1C100DC03D80020B700000000AD00009F00000000FF0F9
 # nothing left over.
 #   #239: RSSI -66 dBm, STA_BAT 1, report time 2026-09-07T20:55:03.
 SAMPLE_HTV157B_IDLE_PAYLOAD = "10#FF0D00000000DC01E1BE01D80020B700000000AF000000009F00000000FF0FC34D4F1A"
-#   #238: RSSI -90 dBm, STA_BAT 2, an unmapped flag, so no battery percentage.
+#   #238: RSSI -90 dBm, STA_BAT 2 (low), which carries no charge level, so no battery percentage.
 SAMPLE_HTV157B_IDLE_PAYLOAD_LOW_BATTERY_FLAG = "10#FF0D00000000DC02E1A601D80020B700000000AF000000009F00000000FF0FB980461A"
 
 # HTP160FRF idle sample from a reporter (issue #237). The same field set again,
