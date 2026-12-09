@@ -106,8 +106,7 @@ BATTERY_FLAG_STATES: tuple[str, ...] = tuple(_BATTERY_FLAG_STATES.values())
 
 def battery_flag_is_low(flag: int | None) -> bool | None:
     """Map a raw STA_BAT flag to low/normal, or None when unproven. Flags 2 and 3 both count as low."""
-    state = battery_flag_state(flag)
-    return None if state is None else state != _BATTERY_FLAG_STATES[_BATTERY_FLAG_NOT_LOW]
+    return None if flag not in _BATTERY_FLAG_STATES else flag != _BATTERY_FLAG_NOT_LOW
 
 
 def battery_flag_state(flag: int | None) -> str | None:

@@ -2,7 +2,7 @@
 
 import pytest
 
-from aiorainpoint import battery_flag_is_low, battery_flag_state, battery_flag_to_percent
+from aiorainpoint import BATTERY_FLAG_STATES, battery_flag_is_low, battery_flag_state, battery_flag_to_percent
 from aiorainpoint._validators import _extract_battery_flag, _extract_rssi, _validate_payload, _validate_tag
 
 
@@ -189,11 +189,6 @@ class TestBatteryFlagIsLow:
 class TestBatteryFlagState:
     """Tests for battery_flag_state."""
 
-    @pytest.mark.parametrize(("flag", "state"), [(1, "ok"), (2, "low"), (3, "too_low_to_operate")])
-    def test_known_flags_map_to_keys(self, flag, state):
-        """1, 2 and 3 have observed meanings."""
-        assert battery_flag_state(flag) == state
-
     @pytest.mark.parametrize("flag", [*range(256), None])
     def test_all_functions_match_fixed_table(self, flag):
         """State, low flag and percent for every byte match a literal table."""
@@ -201,10 +196,10 @@ class TestBatteryFlagState:
         expected = table.get(flag, (None, None, None))
         assert (battery_flag_state(flag), battery_flag_is_low(flag), battery_flag_to_percent(flag)) == expected
 
-    @pytest.mark.parametrize("flag", [0, 4, 255, None])
-    def test_unproven_or_missing_flags_map_to_none(self, flag):
-        """Unobserved values and a missing record assert no state."""
-        assert battery_flag_state(flag) is None
+    def test_exported_states_list_every_mapped_key_in_flag_order(self):
+        """BATTERY_FLAG_STATES is the enum options list, so it must cover every key battery_flag_state returns."""
+        assert BATTERY_FLAG_STATES == ("ok", "low", "too_low_to_operate")
+        assert set(BATTERY_FLAG_STATES) == {battery_flag_state(f) for f in range(256)} - {None}
 
 
 class TestValidateTag:
