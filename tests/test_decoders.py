@@ -689,8 +689,8 @@ class TestDecodeHtv113frf:
         assert zones[1]["state_raw"] == 0x00
         assert zones[1]["duration_seconds"] == 0
 
-    def test_unmapped_battery_flag_reports_no_percentage(self):
-        """This unit reports STA_BAT 0x03, which no capture pairs with a charge level.
+    def test_too_low_battery_flag_reports_no_percentage(self):
+        """STA_BAT 0x03 maps to too low to operate and carries no charge level.
 
         The flag is surfaced and the percentage is withheld, and the valve
         stays available either way: hub_online is zone presence, not

@@ -11,6 +11,7 @@ import aiorainpoint._validators as validators_module
 import aiorainpoint.models as models_module
 
 EXPECTED_PUBLIC_NAMES = {
+    "BATTERY_FLAG_STATES",
     "RainPointApiError",
     "RainPointClient",
     "RainPointDecodeError",

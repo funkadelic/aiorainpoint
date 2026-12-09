@@ -62,12 +62,14 @@ from ._utils import (
     valid_rssi_dbm,
 )
 from ._validators import (
+    BATTERY_FLAG_STATES,
     battery_flag_is_low,
     battery_flag_state,
     battery_flag_to_percent,
 )
 
 __all__ = [
+    "BATTERY_FLAG_STATES",
     "SINGLE_OUTLET_GALLONS_PER_COUNT",
     "UNCODED_VARIANT",
     "USAGE_GALLONS_PER_COUNT",

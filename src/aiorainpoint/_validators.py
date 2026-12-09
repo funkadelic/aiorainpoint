@@ -95,17 +95,19 @@ def battery_flag_to_percent(flag: int | None) -> int | None:
     return 100 if flag == _BATTERY_FLAG_NOT_LOW else None
 
 
-def battery_flag_is_low(flag: int | None) -> bool | None:
-    """Map a raw STA_BAT flag to low/normal, or None when unproven."""
-    state = battery_flag_state(flag)
-    return None if state is None else state != "ok"
-
-
 _BATTERY_FLAG_STATES: dict[int | None, str] = {
     _BATTERY_FLAG_NOT_LOW: "ok",
     _BATTERY_FLAG_LOW: "low",
     _BATTERY_FLAG_TOO_LOW: "too_low_to_operate",
 }
+# The state keys in flag order, for a Home Assistant enum sensor's options list.
+BATTERY_FLAG_STATES: tuple[str, ...] = tuple(_BATTERY_FLAG_STATES.values())
+
+
+def battery_flag_is_low(flag: int | None) -> bool | None:
+    """Map a raw STA_BAT flag to low/normal, or None when unproven. Flags 2 and 3 both count as low."""
+    state = battery_flag_state(flag)
+    return None if state is None else state != _BATTERY_FLAG_STATES[_BATTERY_FLAG_NOT_LOW]
 
 
 def battery_flag_state(flag: int | None) -> str | None:

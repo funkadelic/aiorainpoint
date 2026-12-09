@@ -132,7 +132,7 @@ _LITRES_PER_US_GALLON = 3.785411784
 # HTV145FRF STA_LASTUSAGE, sharing the HCS008FRF's unit. Confirmed against two app
 # readings (219 counts as 5.8 gal, 3111 counts as 82.2 gal), so good to about 0.1%.
 # Also confirmed on the HTV113FRF by three app-matched runs (2282, 1139 and 3242
-# counts = 228.2, 113.9 and 324.2 L).
+# counts = 228.2, 113.9 and 324.2 L), from ha-rainpoint issue #373.
 SINGLE_OUTLET_GALLONS_PER_COUNT = _FLOW_LITRES_PER_COUNT / _LITRES_PER_US_GALLON
 
 # Year offset for the packed timestamps carried by the 4-byte 0xB7 records.
@@ -742,7 +742,8 @@ def _attach_single_outlet_usage(zone: dict, usage_bytes: bytes | None) -> None:
     """Add the last run's water usage to a single-outlet zone.
 
     Keys stay absent without a 4-byte record (HTP160FRF), so "not reported" differs from zero.
-    Model-agnostic: the factor is verified on the HTV145FRF and the HTV113FRF, the models whose usage is exposed.
+    Model-agnostic: the factor is verified on the HTV145FRF and the HTV113FRF.
+    The HTV157B also reports usage through here, but its unit is unverified.
     """
     if usage_bytes is None or len(usage_bytes) != 4:
         return

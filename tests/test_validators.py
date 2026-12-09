@@ -195,11 +195,11 @@ class TestBatteryFlagState:
         assert battery_flag_state(flag) == state
 
     @pytest.mark.parametrize("flag", [*range(256), None])
-    def test_low_state_and_percent_agree(self, flag):
-        state = battery_flag_state(flag)
-        assert (battery_flag_is_low(flag) is None) == (state is None)
-        assert (battery_flag_is_low(flag) is False) == (state == "ok")
-        assert (battery_flag_to_percent(flag) == 100) == (state == "ok")
+    def test_all_functions_match_fixed_table(self, flag):
+        """State, low flag and percent for every byte match a literal table."""
+        table = {1: ("ok", False, 100), 2: ("low", True, None), 3: ("too_low_to_operate", True, None)}
+        expected = table.get(flag, (None, None, None))
+        assert (battery_flag_state(flag), battery_flag_is_low(flag), battery_flag_to_percent(flag)) == expected
 
     @pytest.mark.parametrize("flag", [0, 4, 255, None])
     def test_unproven_or_missing_flags_map_to_none(self, flag):
