@@ -2,7 +2,7 @@
 
 import pytest
 
-from aiorainpoint import battery_flag_is_low, battery_flag_to_percent
+from aiorainpoint import BATTERY_FLAG_STATES, battery_flag_is_low, battery_flag_state, battery_flag_to_percent
 from aiorainpoint._validators import _extract_battery_flag, _extract_rssi, _validate_payload, _validate_tag
 
 
@@ -168,7 +168,11 @@ class TestBatteryFlagIsLow:
         """Every low-battery event the cloud raised landed on a poll reading 2."""
         assert battery_flag_is_low(2) is True
 
-    @pytest.mark.parametrize("flag", [0, 3, 4, 255])
+    def test_flag_three_reads_as_low(self):
+        """3 is too low to operate, which is still low."""
+        assert battery_flag_is_low(3) is True
+
+    @pytest.mark.parametrize("flag", [0, 4, 255])
     def test_unproven_flags_read_as_unknown(self, flag):
         """Nothing places these on the scale, 0 included, so neither state is asserted.
 
@@ -180,6 +184,23 @@ class TestBatteryFlagIsLow:
     def test_missing_flag_reads_as_unknown(self):
         """A frame with no STA_BAT record yields no low-battery state."""
         assert battery_flag_is_low(None) is None
+
+
+class TestBatteryFlagState:
+    """Tests for battery_flag_state."""
+
+    @pytest.mark.parametrize("flag", [*range(256), None])
+    def test_all_functions_match_fixed_table(self, flag):
+        """State, low flag and percent for every byte match a literal table."""
+        table = {1: ("ok", False, 100), 2: ("low", True, None), 3: ("too_low_to_operate", True, None)}
+        expected = table.get(flag, (None, None, None))
+        actual = (battery_flag_state(flag), battery_flag_is_low(flag), battery_flag_to_percent(flag))
+        assert actual == expected
+
+    def test_exported_states_list_every_mapped_key_in_flag_order(self):
+        """BATTERY_FLAG_STATES is the enum options list, so it must cover every key battery_flag_state returns."""
+        assert BATTERY_FLAG_STATES == ("ok", "low", "too_low_to_operate")
+        assert set(BATTERY_FLAG_STATES) == {battery_flag_state(f) for f in range(256)} - {None}
 
 
 class TestValidateTag:

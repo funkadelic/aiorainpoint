@@ -10,6 +10,8 @@ import aiorainpoint
 from aiorainpoint import (
     SINGLE_OUTLET_GALLONS_PER_COUNT,
     RainPointDecodeError,
+    battery_flag_is_low,
+    battery_flag_state,
     decode_co2,
     decode_flow_meter,
     decode_flowmeter,
@@ -477,8 +479,8 @@ class TestDecodeHtv213frfValve:
         result = decode_htv213frf_valve(raw)
         assert result["battery_percent"] == 100
 
-    def test_uncorroborated_flag_yields_no_battery_percent(self):
-        """A STA_BAT flag with no known charge level is reported as no reading.
+    def test_too_low_flag_yields_no_battery_percent(self):
+        """STA_BAT 3 (too low to operate) carries no charge level, so no percentage.
 
         The raw flag is still surfaced, as it is on every other decoder: with
         no percentage to show it is the only remaining evidence of the frame's
@@ -488,6 +490,7 @@ class TestDecodeHtv213frfValve:
         result = decode_htv213frf_valve(raw)
         assert "battery_percent" not in result
         assert result["battery_flag"] == 3
+        assert battery_flag_state(result["battery_flag"]) == "too_low_to_operate"
         assert result["zones"]
 
     def test_full_frame_surfaces_the_raw_flag(self):
@@ -686,8 +689,8 @@ class TestDecodeHtv113frf:
         assert zones[1]["state_raw"] == 0x00
         assert zones[1]["duration_seconds"] == 0
 
-    def test_unmapped_battery_flag_reports_no_percentage(self):
-        """This unit reports STA_BAT 0x03, which no capture pairs with a charge level.
+    def test_too_low_battery_flag_reports_no_percentage(self):
+        """STA_BAT 0x03 maps to too low to operate and carries no charge level.
 
         The flag is surfaced and the percentage is withheld, and the valve
         stays available either way: hub_online is zone presence, not
@@ -698,6 +701,7 @@ class TestDecodeHtv113frf:
         result = decode_htv145frf(SAMPLE_HTV113_IDLE_PAYLOAD)
 
         assert result["battery_flag"] == 3
+        assert battery_flag_is_low(result["battery_flag"]) is True
         assert "battery_percent" not in result
         assert result["hub_online"] is True
 
@@ -746,11 +750,12 @@ class TestDecodeHtv157b:
         """
         assert decode_htv145frf(SAMPLE_HTV157B_IDLE_PAYLOAD)["rssi_dbm"] == -66
 
-    def test_unmapped_battery_flag_reports_no_percentage(self):
-        """The second reporter's unit reads STA_BAT 0x02, which maps to no charge level."""
+    def test_low_battery_flag_reports_no_percentage(self):
+        """The second reporter's unit reads STA_BAT 0x02 (low), which carries no charge level."""
         result = decode_htv145frf(SAMPLE_HTV157B_IDLE_PAYLOAD_LOW_BATTERY_FLAG)
 
         assert result["battery_flag"] == 2
+        assert battery_flag_is_low(result["battery_flag"]) is True
         assert "battery_percent" not in result
         assert result["rssi_dbm"] == -90
         assert result["zones"][1]["open"] is False
