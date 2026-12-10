@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/funkadelic/aiorainpoint/compare/v1.1.0...v1.1.1) (2026-12-10)
+
+
+### Other Changes
+
+* explain the battery flag readings ([#73](https://github.com/funkadelic/aiorainpoint/issues/73)) ([9e30703](https://github.com/funkadelic/aiorainpoint/commit/9e30703d557b7bfc93823eb2f9748e70166656ac))
+
 ## [1.1.0](https://github.com/funkadelic/aiorainpoint/compare/v1.0.0...v1.1.0) (2026-12-10)
 
 
