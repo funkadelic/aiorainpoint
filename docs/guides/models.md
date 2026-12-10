@@ -17,6 +17,19 @@ for entry in status["subDeviceStatus"]:
 
 A decoder returns a dict of that device's fields, and raises `RainPointDecodeError` on a payload it cannot read at all, without logging it, so the caller chooses how to report it. A payload it can read in part still returns a dict: the HTV213FRF decoder, for one, logs a warning and leaves out a zone it cannot parse.
 
+## Reading the battery
+
+A decoder for a battery-powered device includes `battery_flag`, the raw battery byte the device reports, or `None` when the payload has none or the model's battery field is not yet confirmed. Three helpers turn it into something to show:
+
+| Flag | `battery_flag_state` | `battery_flag_is_low` | `battery_flag_to_percent` |
+| --- | --- | --- | --- |
+| 1 | `"ok"` | `False` | `100` |
+| 2 | `"low"` | `True` | `None` |
+| 3 | `"too_low_to_operate"` | `True` | `None` |
+| Any other value, or `None` | `None` | `None` | `None` |
+
+Flag 3 is the reading at which the RainPoint app has shown "Battery too low to operate". No flag has been matched to a measured charge level, so only flag 1 gives a percentage, and a value never seen on a device reads as unknown rather than as healthy. `BATTERY_FLAG_STATES` lists the three state keys in flag order, ready to use as an enum's options.
+
 ## Hand-written models
 
 | Model | Device | Family |

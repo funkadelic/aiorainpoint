@@ -100,8 +100,8 @@ _BATTERY_FLAG_STATES: dict[int | None, str] = {
     _BATTERY_FLAG_LOW: "low",
     _BATTERY_FLAG_TOO_LOW: "too_low_to_operate",
 }
-# The state keys in flag order, for a Home Assistant enum sensor's options list.
 BATTERY_FLAG_STATES: tuple[str, ...] = tuple(_BATTERY_FLAG_STATES.values())
+"""Every key battery_flag_state can return, in flag order, for use as an enum's options."""
 
 
 def battery_flag_is_low(flag: int | None) -> bool | None:
