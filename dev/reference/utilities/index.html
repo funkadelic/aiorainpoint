@@ -649,6 +649,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aiorainpoint.BATTERY_FLAG_STATES" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BATTERY_FLAG_STATES
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aiorainpoint.get_catalog_entry" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -840,6 +851,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         battery_flag_is_low
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_state
       </span>
     </span>
   </a>
@@ -1034,6 +1056,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aiorainpoint.BATTERY_FLAG_STATES" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BATTERY_FLAG_STATES
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aiorainpoint.get_catalog_entry" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1232,6 +1265,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aiorainpoint.battery_flag_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        battery_flag_state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#aiorainpoint.battery_flag_to_percent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1308,6 +1352,28 @@ place. Model identifiers and the model table live in the <code>models</code> nam
 
 </h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="n">UNCODED_VARIANT</span> <span class="o">=</span> <span class="s1">'*'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="aiorainpoint.BATTERY_FLAG_STATES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">BATTERY_FLAG_STATES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">BATTERY_FLAG_STATES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">_BATTERY_FLAG_STATES</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1833,7 +1899,27 @@ dp_id-prefixed decoders locate their record rather than trusting an offset.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Map a raw STA_BAT flag to low/normal, or None when unproven.</p>
+        <p>Map a raw STA_BAT flag to low/normal, or None when unproven. Flags 2 and 3 both count as low.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="aiorainpoint.battery_flag_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">battery_flag_state</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">battery_flag_state</span><span class="p">(</span><span class="n">flag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Map a raw STA_BAT flag to a state key, or None when unproven.</p>
 
 
     </div>
