@@ -406,6 +406,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-the-battery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reading the battery
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hand-written-models" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -858,6 +869,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-the-battery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reading the battery
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hand-written-models" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -923,6 +945,45 @@
         <span class="n">reading</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
 </code></pre></div>
 <p>A decoder returns a dict of that device's fields, and raises <code>RainPointDecodeError</code> on a payload it cannot read at all, without logging it, so the caller chooses how to report it. A payload it can read in part still returns a dict: the HTV213FRF decoder, for one, logs a warning and leaves out a zone it cannot parse.</p>
+<h2 id="reading-the-battery">Reading the battery</h2>
+<p>A decoder for a battery-powered device includes <code>battery_flag</code>, the raw battery byte the device reports, or <code>None</code> when the payload has none or the model's battery field is not yet confirmed. Three helpers turn it into something to show:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th><code>battery_flag_state</code></th>
+<th><code>battery_flag_is_low</code></th>
+<th><code>battery_flag_to_percent</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>"ok"</code></td>
+<td><code>False</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>"low"</code></td>
+<td><code>True</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>"too_low_to_operate"</code></td>
+<td><code>True</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>Any other value, or <code>None</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>Flag 3 is the reading at which the RainPoint app has shown "Battery too low to operate". No flag has been matched to a measured charge level, so only flag 1 gives a percentage, and a value never seen on a device reads as unknown rather than as healthy. <code>BATTERY_FLAG_STATES</code> lists the three state keys in flag order, ready to use as an enum's options.</p>
 <h2 id="hand-written-models">Hand-written models</h2>
 <table>
 <thead>
