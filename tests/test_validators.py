@@ -194,7 +194,8 @@ class TestBatteryFlagState:
         """State, low flag and percent for every byte match a literal table."""
         table = {1: ("ok", False, 100), 2: ("low", True, None), 3: ("too_low_to_operate", True, None)}
         expected = table.get(flag, (None, None, None))
-        assert (battery_flag_state(flag), battery_flag_is_low(flag), battery_flag_to_percent(flag)) == expected
+        actual = (battery_flag_state(flag), battery_flag_is_low(flag), battery_flag_to_percent(flag))
+        assert actual == expected
 
     def test_exported_states_list_every_mapped_key_in_flag_order(self):
         """BATTERY_FLAG_STATES is the enum options list, so it must cover every key battery_flag_state returns."""
