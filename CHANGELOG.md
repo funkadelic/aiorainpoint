@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.1.0](https://github.com/funkadelic/aiorainpoint/compare/v1.0.0...v1.1.0) (2026-12-10)
+
+
+### Added
+
+* map battery flag 3 to too low to operate ([#72](https://github.com/funkadelic/aiorainpoint/issues/72)) ([7c6d8b2](https://github.com/funkadelic/aiorainpoint/commit/7c6d8b23826c118b87661c938e234fe4a93fd680))
+
+
+### Fixed
+
+* **catalog:** refresh the product catalog snapshot ([#70](https://github.com/funkadelic/aiorainpoint/issues/70)) ([d8b9b93](https://github.com/funkadelic/aiorainpoint/commit/d8b9b93c635e62b53227e9066999a495b9ad62c0))
+
+
+### Other Changes
+
+* bump SonarSource/sonarqube-scan-action from 8.5.0 to 8.5.1 in the actions group ([#68](https://github.com/funkadelic/aiorainpoint/issues/68)) ([adc347d](https://github.com/funkadelic/aiorainpoint/commit/adc347d913bce0235470f345efd6a7fbddfba147))
+* bump zensical from 0.1.3 to 0.1.4 in the pip group ([#69](https://github.com/funkadelic/aiorainpoint/issues/69)) ([faebac8](https://github.com/funkadelic/aiorainpoint/commit/faebac8c3f6915b82d1d90a272c30b5933f6e04e))
+* pre-commit autoupdate ([#71](https://github.com/funkadelic/aiorainpoint/issues/71)) ([00a98a1](https://github.com/funkadelic/aiorainpoint/commit/00a98a10f9710f1ed73145256cb66e1da3dec399))
+* stop pinning releases to 1.0.0 ([#66](https://github.com/funkadelic/aiorainpoint/issues/66)) ([6b6cde0](https://github.com/funkadelic/aiorainpoint/commit/6b6cde0462699d15644266e16aacba8311d36bc7))
+
 ## [1.0.0](https://github.com/funkadelic/aiorainpoint/compare/v0.4.1...v1.0.0) (2026-12-01)
 
 
