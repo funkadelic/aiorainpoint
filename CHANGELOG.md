@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.1](https://github.com/funkadelic/aiorainpoint/compare/v1.1.0...v1.1.1) (2026-12-19)
+
+
+### Other Changes
+
+* add a security policy ([#80](https://github.com/funkadelic/aiorainpoint/issues/80)) ([7bbc4f5](https://github.com/funkadelic/aiorainpoint/commit/7bbc4f5cd99c0784fbeaa48f26ee3d9fa49d04a4))
+* auto-merge Dependabot patch updates ([#77](https://github.com/funkadelic/aiorainpoint/issues/77)) ([c6c3f1f](https://github.com/funkadelic/aiorainpoint/commit/c6c3f1f92b0aea31aafde07e1b88d2e73f2855be))
+* bump astral-sh/setup-uv from 10.4.0 to 10.4.2 in the actions group ([#76](https://github.com/funkadelic/aiorainpoint/issues/76)) ([b64d629](https://github.com/funkadelic/aiorainpoint/commit/b64d6296aceb97e5018e42d5dd2db29e81b98a16))
+* bump googleapis/release-please-action from 5.0.0 to 5.0.2 in the actions-patch group ([#78](https://github.com/funkadelic/aiorainpoint/issues/78)) ([00ea4f8](https://github.com/funkadelic/aiorainpoint/commit/00ea4f81bfc30b5666b7f56418022d56bf5de72e))
+* bump zensical from 0.1.4 to 0.1.5 in the pip group ([#75](https://github.com/funkadelic/aiorainpoint/issues/75)) ([4b8f56a](https://github.com/funkadelic/aiorainpoint/commit/4b8f56aa2c234879a430c5f252c6637dde48e4c4))
+* bump zensical from 0.1.5 to 0.1.6 in the pip-patch group ([#79](https://github.com/funkadelic/aiorainpoint/issues/79)) ([210248c](https://github.com/funkadelic/aiorainpoint/commit/210248c0255764c936972ec426740515325b7352))
+* explain the battery flag readings ([#73](https://github.com/funkadelic/aiorainpoint/issues/73)) ([9e30703](https://github.com/funkadelic/aiorainpoint/commit/9e30703d557b7bfc93823eb2f9748e70166656ac))
+
 ## [1.1.0](https://github.com/funkadelic/aiorainpoint/compare/v1.0.0...v1.1.0) (2026-12-10)
 
 
