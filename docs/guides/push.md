@@ -53,6 +53,8 @@ The cloud can stop updating a hub's status for hours when nothing is subscribed 
 A running push client calls `subscribeStatus` for the hub you pass it on every connect and renewal. Whether that also covers the account's other hubs is unconfirmed. If you poll with no push client running, call `get_subscribe_status` for each hub yourself about every 8 minutes, well inside the shortest window reported:
 
 ```python
+from aiorainpoint import RainPointApiError
+
 try:
     await client.get_subscribe_status(hub["deviceName"], hub["productKey"], hub["mid"], hid)  # hid as above
 except RainPointApiError:

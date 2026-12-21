@@ -644,7 +644,7 @@ class RainPointClient:
 
         The call also keeps the hub's polled status updating, reportedly for
         16 to 32 minutes (one hub, issue #81), so a caller polling without
-        push should repeat it.
+        push should repeat it for each hub about every 8 minutes.
 
         device_name/product_key/mid identify the hub (sourced from the hub
         record, not a second login call); hid is the home the hub belongs to.
