@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.4">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
       
       
       
@@ -58,7 +58,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -399,6 +399,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Decoding a reading
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-battery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reading the battery
       </span>
     </span>
   </a>
@@ -858,6 +869,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-the-battery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reading the battery
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hand-written-models" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -923,6 +945,45 @@
         <span class="n">reading</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">decoder</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
 </code></pre></div>
 <p>A decoder returns a dict of that device's fields, and raises <code>RainPointDecodeError</code> on a payload it cannot read at all, without logging it, so the caller chooses how to report it. A payload it can read in part still returns a dict: the HTV213FRF decoder, for one, logs a warning and leaves out a zone it cannot parse.</p>
+<h2 id="reading-the-battery">Reading the battery</h2>
+<p>A decoder for a battery-powered device includes <code>battery_flag</code>, the raw battery byte the device reports, or <code>None</code> when the payload has none or the model's battery field is not yet confirmed. Three helpers turn it into something to show:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th><code>battery_flag_state</code></th>
+<th><code>battery_flag_is_low</code></th>
+<th><code>battery_flag_to_percent</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>"ok"</code></td>
+<td><code>False</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>"low"</code></td>
+<td><code>True</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>"too_low_to_operate"</code></td>
+<td><code>True</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>Any other value, or <code>None</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>Flag 3 is the reading at which the RainPoint app has shown "Battery too low to operate". No flag has been matched to a measured charge level, so only flag 1 gives a percentage, and a value never seen on a device reads as unknown rather than as healthy. <code>BATTERY_FLAG_STATES</code> lists the three state keys in flag order, ready to use as an enum's options.</p>
 <h2 id="hand-written-models">Hand-written models</h2>
 <table>
 <thead>
@@ -1099,7 +1160,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     

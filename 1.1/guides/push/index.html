@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.4">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
       
       
       
@@ -58,7 +58,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -394,6 +394,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Connection state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polling-without-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polling without push
       </span>
     </span>
   </a>
@@ -880,6 +891,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#polling-without-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polling without push
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#transport" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -961,6 +983,17 @@
 <p>The session carries every home on the account, so frames can name hubs you never polled. Drop those in <code>apply_push_update</code> and <code>apply_hub_push_update</code>; the push client passes them through.</p>
 <h2 id="connection-state">Connection state</h2>
 <p><code>connected</code> is <code>True</code> while the client holds a live connection and turns <code>False</code> on a disconnect. <code>last_message_at</code> and <code>last_message_at_for(mid)</code> give the monotonic time of the last frame overall and for one hub. <code>add_state_listener(callback)</code> runs the callback whenever any of these change.</p>
+<h2 id="polling-without-push">Polling without push</h2>
+<p>The cloud can stop updating a hub's status for hours when nothing is subscribed to that hub. In <a href="https://github.com/funkadelic/aiorainpoint/issues/81">issue #81</a>, one owner saw this on one hub, and a single <code>subscribeStatus</code> call kept <code>get_multiple_device_status</code> current for 16 to 32 minutes.</p>
+<p>A running push client calls <code>subscribeStatus</code> for the hub you pass it on every connect and renewal. Whether that also covers the account's other hubs is unconfirmed. If you poll with no push client running, call <code>get_subscribe_status</code> for each hub yourself about every 8 minutes, well inside the shortest window reported:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aiorainpoint</span><span class="w"> </span><span class="kn">import</span> <span class="n">RainPointApiError</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get_subscribe_status</span><span class="p">(</span><span class="n">hub</span><span class="p">[</span><span class="s2">"deviceName"</span><span class="p">],</span> <span class="n">hub</span><span class="p">[</span><span class="s2">"productKey"</span><span class="p">],</span> <span class="n">hub</span><span class="p">[</span><span class="s2">"mid"</span><span class="p">],</span> <span class="n">hid</span><span class="p">)</span>  <span class="c1"># hid as above</span>
+<span class="k">except</span> <span class="n">RainPointApiError</span><span class="p">:</span>
+    <span class="k">pass</span>  <span class="c1"># try again on a later poll</span>
+</code></pre></div>
+<p>The call raises <code>RainPointApiError</code> like any other request. It returns MQTT credentials, which you can ignore and should not log, and it needs no MQTT connection.</p>
 <h2 id="transport">Transport</h2>
 <p>The connection uses TLS on port 8883 against the Aliyun IoT root CA bundled with the package. The client never subscribes to a topic: the broker delivers to the connected session unasked, and closes the connection on a subscribe.</p>
 <p>The blocking connect runs in an executor. Pass <code>executor_job</code> to use your own, as Home Assistant does.</p>
@@ -1022,7 +1055,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
