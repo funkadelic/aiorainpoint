@@ -46,6 +46,23 @@ The session carries every home on the account, so frames can name hubs you never
 
 `connected` is `True` while the client holds a live connection and turns `False` on a disconnect. `last_message_at` and `last_message_at_for(mid)` give the monotonic time of the last frame overall and for one hub. `add_state_listener(callback)` runs the callback whenever any of these change.
 
+## Polling without push
+
+The cloud can stop updating a hub's status for hours when nothing is subscribed to that hub. In [issue #81](https://github.com/funkadelic/aiorainpoint/issues/81), one owner saw this on one hub, and a single `subscribeStatus` call kept `get_multiple_device_status` current for 16 to 32 minutes.
+
+A running push client calls `subscribeStatus` for the hub you pass it on every connect and renewal. Whether that also covers the account's other hubs is unconfirmed. If you poll with no push client running, call `get_subscribe_status` for each hub yourself about every 8 minutes, well inside the shortest window reported:
+
+```python
+from aiorainpoint import RainPointApiError
+
+try:
+    await client.get_subscribe_status(hub["deviceName"], hub["productKey"], hub["mid"], hid)  # hid as above
+except RainPointApiError:
+    pass  # try again on a later poll
+```
+
+The call raises `RainPointApiError` like any other request. It returns MQTT credentials, which you can ignore and should not log, and it needs no MQTT connection.
+
 ## Transport
 
 The connection uses TLS on port 8883 against the Aliyun IoT root CA bundled with the package. The client never subscribes to a topic: the broker delivers to the connected session unasked, and closes the connection on a subscribe.
