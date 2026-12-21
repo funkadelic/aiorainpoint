@@ -48,13 +48,18 @@ The session carries every home on the account, so frames can name hubs you never
 
 ## Polling without push
 
-The cloud can stop updating a hub's status for hours when nothing is subscribed to that hub. A running push client calls `subscribeStatus` for the hub you pass it on every connect and renewal; whether that also covers the account's other hubs is unconfirmed. If you poll `get_multiple_device_status` or `get_device_status` with no push client running, call `get_subscribe_status` for each hub yourself, about every 8 minutes:
+The cloud can stop updating a hub's status for hours when nothing is subscribed to that hub. In [issue #81](https://github.com/funkadelic/aiorainpoint/issues/81), one owner saw this on one hub, and a single `subscribeStatus` call kept `get_multiple_device_status` current for 16 to 32 minutes.
+
+A running push client calls `subscribeStatus` for the hub you pass it on every connect and renewal. Whether that also covers the account's other hubs is unconfirmed. If you poll with no push client running, call `get_subscribe_status` for each hub yourself about every 8 minutes, well inside the shortest window reported:
 
 ```python
-await client.get_subscribe_status(hub["deviceName"], hub["productKey"], hub["mid"], hid)
+try:
+    await client.get_subscribe_status(hub["deviceName"], hub["productKey"], hub["mid"], hid)  # hid as above
+except RainPointApiError:
+    pass  # try again on a later poll
 ```
 
-One call kept a hub's status current for 16 to 32 minutes in the only measurements so far, so retry a failed call within a few minutes instead of waiting the full 8. The call needs no MQTT connection: `subscribeStatus` is a REST endpoint, unrelated to the MQTT topic subscriptions described below.
+The call raises `RainPointApiError` like any other request. It returns MQTT credentials, which you can ignore and should not log, and it needs no MQTT connection.
 
 ## Transport
 
