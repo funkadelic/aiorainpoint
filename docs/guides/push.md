@@ -46,6 +46,16 @@ The session carries every home on the account, so frames can name hubs you never
 
 `connected` is `True` while the client holds a live connection and turns `False` on a disconnect. `last_message_at` and `last_message_at_for(mid)` give the monotonic time of the last frame overall and for one hub. `add_state_listener(callback)` runs the callback whenever any of these change.
 
+## Polling without push
+
+The cloud can stop updating a hub's status for hours when nothing is subscribed to that hub. A running push client calls `subscribeStatus` for the hub you pass it on every connect and renewal; whether that also covers the account's other hubs is unconfirmed. If you poll `get_multiple_device_status` or `get_device_status` with no push client running, call `get_subscribe_status` for each hub yourself, about every 8 minutes:
+
+```python
+await client.get_subscribe_status(hub["deviceName"], hub["productKey"], hub["mid"], hid)
+```
+
+One call kept a hub's status current for 16 to 32 minutes in the only measurements so far, so retry a failed call within a few minutes instead of waiting the full 8. The call needs no MQTT connection: `subscribeStatus` is a REST endpoint, unrelated to the MQTT topic subscriptions described below.
+
 ## Transport
 
 The connection uses TLS on port 8883 against the Aliyun IoT root CA bundled with the package. The client never subscribes to a topic: the broker delivers to the connected session unasked, and closes the connection on a subscribe.
