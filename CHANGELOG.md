@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.2](https://github.com/funkadelic/aiorainpoint/compare/v1.1.1...v1.1.2) (2026-12-26)
+
+
+### Fixed
+
+* **catalog:** refresh the product catalog snapshot ([#85](https://github.com/funkadelic/aiorainpoint/issues/85)) ([320680a](https://github.com/funkadelic/aiorainpoint/commit/320680a4ab7ec7b52f1ed01273f4306401c4e71d))
+
+
+### Other Changes
+
+* bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#88](https://github.com/funkadelic/aiorainpoint/issues/88)) ([7be8d36](https://github.com/funkadelic/aiorainpoint/commit/7be8d362d64117cb6a846472773f40a97553ee2e))
+* bump googleapis/release-please-action from 5.0.2 to 5.0.4 in the actions-patch group ([#87](https://github.com/funkadelic/aiorainpoint/issues/87)) ([8498a0f](https://github.com/funkadelic/aiorainpoint/commit/8498a0fb32e8c9c3fa59a0e8dca82b7ff90b9634))
+* bump mypy from 2.4.1 to 2.5.0 in the pip group ([#90](https://github.com/funkadelic/aiorainpoint/issues/90)) ([ee1d683](https://github.com/funkadelic/aiorainpoint/commit/ee1d683690bf449bf5923c296ac18a2986020faa))
+* bump SonarSource/sonarqube-scan-action from 8.5.1 to 9.0.0 ([#89](https://github.com/funkadelic/aiorainpoint/issues/89)) ([0bec28b](https://github.com/funkadelic/aiorainpoint/commit/0bec28b16d1e6e39db5ee4f4c855b66cefacb0b6))
+* bump zensical from 0.1.6 to 0.1.7 in the pip-patch group ([#86](https://github.com/funkadelic/aiorainpoint/issues/86)) ([b9211ba](https://github.com/funkadelic/aiorainpoint/commit/b9211ba01c21b8def2fc4d2f7c34f527235f2772))
+* run the Sonar scan in its own job without a stored token ([#83](https://github.com/funkadelic/aiorainpoint/issues/83)) ([5371447](https://github.com/funkadelic/aiorainpoint/commit/5371447e399b8cdf645627a201ca7968845712be))
+
 ## [1.1.1](https://github.com/funkadelic/aiorainpoint/compare/v1.1.0...v1.1.1) (2026-12-21)
 
 
