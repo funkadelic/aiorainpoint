@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.3](https://github.com/funkadelic/aiorainpoint/compare/v1.1.2...v1.1.3) (2027-01-02)
+
+
+### Other Changes
+
+* bump codecov/codecov-action from 7.1.1 to 7.2.0 ([#93](https://github.com/funkadelic/aiorainpoint/issues/93)) ([4d90dc0](https://github.com/funkadelic/aiorainpoint/commit/4d90dc0f937c60454527a1517fd338a6ffde6729))
+* bump the pip-patch group with 2 updates ([#92](https://github.com/funkadelic/aiorainpoint/issues/92)) ([3c323df](https://github.com/funkadelic/aiorainpoint/commit/3c323df1ea40f4436dc4ffe4a387bfdc0e81bb20))
+
 ## [1.1.2](https://github.com/funkadelic/aiorainpoint/compare/v1.1.1...v1.1.2) (2026-12-28)
 
 
